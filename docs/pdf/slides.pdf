@@ -1,0 +1,491 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2243 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Slide 1 - RTOS Simulator) Tj
+/F1 10 Tf
+1 0 0 1 54 752 Tm
+(Central Hospitalar em Tempo Real) Tj
+/F1 10 Tf
+1 0 0 1 54 724 Tm
+(- Simulador de Sistema Operacional de Tempo Real em Python.) Tj
+/F1 10 Tf
+1 0 0 1 54 710 Tm
+(- Tema: processos criticos de uma central hospitalar.) Tj
+/F1 10 Tf
+1 0 0 1 54 696 Tm
+(- Objetivo: demonstrar processos, threads, escalonamento, memoria, concorrencia e) Tj
+/F1 10 Tf
+1 0 0 1 54 682 Tm
+(sincronizacao.) Tj
+/F2 18 Tf
+1 0 0 1 54 626 Tm
+(Slide 2 - Problema simulado) Tj
+/F1 10 Tf
+1 0 0 1 54 590 Tm
+(- Uma central hospitalar executa tarefas com prazos.) Tj
+/F1 10 Tf
+1 0 0 1 54 576 Tm
+(- Exemplos: Alarme de Emergencia, Ventilador Mecanico, Monitor Cardiaco, Tomografia e) Tj
+/F1 10 Tf
+1 0 0 1 54 562 Tm
+(Prontuario Eletronico.) Tj
+/F1 10 Tf
+1 0 0 1 54 548 Tm
+(- Algumas tarefas sao mais criticas que outras.) Tj
+/F1 10 Tf
+1 0 0 1 54 534 Tm
+(- O sistema precisa decidir quem usa CPU, memoria e recursos compartilhados.) Tj
+/F2 18 Tf
+1 0 0 1 54 478 Tm
+(Slide 3 - Arquitetura) Tj
+/F1 10 Tf
+1 0 0 1 54 442 Tm
+(- ProcessManager: gerencia ciclo de vida dos processos.) Tj
+/F1 10 Tf
+1 0 0 1 54 428 Tm
+(- Scheduler: escolhe o proximo processo.) Tj
+/F1 10 Tf
+1 0 0 1 54 414 Tm
+(- SimulationEngine: executa ticks de CPU em thread real.) Tj
+/F1 10 Tf
+1 0 0 1 54 400 Tm
+(- MemoryManager: simula paginas, hits e page faults.) Tj
+/F1 10 Tf
+1 0 0 1 54 386 Tm
+(- ResourceManager: controla locks, semaforos e deadlock.) Tj
+/F1 10 Tf
+1 0 0 1 54 372 Tm
+(- CLI: interface via terminal.) Tj
+/F2 18 Tf
+1 0 0 1 54 316 Tm
+(Slide 4 - Processos) Tj
+/F1 10 Tf
+1 0 0 1 54 280 Tm
+(Cada processo possui:) Tj
+/F1 10 Tf
+1 0 0 1 54 252 Tm
+(- PID.) Tj
+/F1 10 Tf
+1 0 0 1 54 238 Tm
+(- Prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 224 Tm
+(- Tempo de execucao.) Tj
+/F1 10 Tf
+1 0 0 1 54 210 Tm
+(- Estado.) Tj
+/F1 10 Tf
+1 0 0 1 54 196 Tm
+(- Deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 182 Tm
+(- Quantum.) Tj
+/F1 10 Tf
+1 0 0 1 54 168 Tm
+(- Tempo de espera e resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 154 Tm
+(- Sequencia de paginas.) Tj
+/F1 10 Tf
+1 0 0 1 54 126 Tm
+(Cenario padrao:) Tj
+/F1 10 Tf
+1 0 0 1 54 98 Tm
+(- Alarme Emergencia.) Tj
+/F1 10 Tf
+1 0 0 1 54 84 Tm
+(- Ventilador Mecanico.) Tj
+/F1 10 Tf
+1 0 0 1 54 70 Tm
+(- Monitor Cardiaco.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1772 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- Controle Medicamentos.) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(- Tomografia.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(- Prontuario Eletronico.) Tj
+/F1 10 Tf
+1 0 0 1 54 732 Tm
+(Estados:) Tj
+/F1 10 Tf
+1 0 0 1 54 704 Tm
+(- NEW, READY, RUNNING, BLOCKED, FINISHED.) Tj
+/F2 18 Tf
+1 0 0 1 54 648 Tm
+(Slide 5 - Escalonamento) Tj
+/F1 10 Tf
+1 0 0 1 54 612 Tm
+(Algoritmos implementados:) Tj
+/F1 10 Tf
+1 0 0 1 54 584 Tm
+(- FIFO.) Tj
+/F1 10 Tf
+1 0 0 1 54 570 Tm
+(- Round Robin.) Tj
+/F1 10 Tf
+1 0 0 1 54 556 Tm
+(- Prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 542 Tm
+(- EDF.) Tj
+/F1 10 Tf
+1 0 0 1 54 528 Tm
+(- SJF como extra.) Tj
+/F1 10 Tf
+1 0 0 1 54 500 Tm
+(Metricas exibidas:) Tj
+/F1 10 Tf
+1 0 0 1 54 472 Tm
+(- Tempo de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 458 Tm
+(- Tempo de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 444 Tm
+(- Deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 430 Tm
+(- Processos concluidos.) Tj
+/F2 18 Tf
+1 0 0 1 54 374 Tm
+(Slide 6 - Threads e concorrencia) Tj
+/F1 10 Tf
+1 0 0 1 54 338 Tm
+(- O motor de simulacao roda em threading.Thread.) Tj
+/F1 10 Tf
+1 0 0 1 54 324 Tm
+(- Um monitor roda em background.) Tj
+/F1 10 Tf
+1 0 0 1 54 310 Tm
+(- A demo de corrida usa varias threads no mesmo contador.) Tj
+/F1 10 Tf
+1 0 0 1 54 296 Tm
+(- A demo produtor-consumidor usa produtores e consumidores simultaneos.) Tj
+/F1 10 Tf
+1 0 0 1 54 268 Tm
+(Resultado esperado:) Tj
+/F1 10 Tf
+1 0 0 1 54 240 Tm
+(- Sem mutex: perda de atualizacoes.) Tj
+/F1 10 Tf
+1 0 0 1 54 226 Tm
+(- Com mutex: valor final correto.) Tj
+/F2 18 Tf
+1 0 0 1 54 170 Tm
+(Slide 7 - Sincronizacao) Tj
+/F1 10 Tf
+1 0 0 1 54 134 Tm
+(Produtor-consumidor:) Tj
+/F1 10 Tf
+1 0 0 1 54 106 Tm
+(- Buffer limitado.) Tj
+/F1 10 Tf
+1 0 0 1 54 92 Tm
+(- Semaforo de espacos vazios.) Tj
+/F1 10 Tf
+1 0 0 1 54 78 Tm
+(- Semaforo de itens cheios.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1859 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- Mutex para proteger a fila.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(Esse cenario mostra sincronizacao e exclusao mutua em uma regiao critica.) Tj
+/F2 18 Tf
+1 0 0 1 54 704 Tm
+(Slide 8 - Deadlock) Tj
+/F1 10 Tf
+1 0 0 1 54 668 Tm
+(Simulacao:) Tj
+/F1 10 Tf
+1 0 0 1 54 640 Tm
+(- Processo 1 pega ventilador e espera leito.) Tj
+/F1 10 Tf
+1 0 0 1 54 626 Tm
+(- Processo 2 pega leito e espera ventilador.) Tj
+/F1 10 Tf
+1 0 0 1 54 612 Tm
+(- Isso cria espera circular.) Tj
+/F1 10 Tf
+1 0 0 1 54 584 Tm
+(Tratamento:) Tj
+/F1 10 Tf
+1 0 0 1 54 556 Tm
+(- Timeout detecta o problema.) Tj
+/F1 10 Tf
+1 0 0 1 54 542 Tm
+(- Prevencao por ordenacao global de recursos.) Tj
+/F1 10 Tf
+1 0 0 1 54 528 Tm
+(- Todos adquirem locks na mesma ordem.) Tj
+/F2 18 Tf
+1 0 0 1 54 472 Tm
+(Slide 9 - Memoria) Tj
+/F1 10 Tf
+1 0 0 1 54 436 Tm
+(O simulador implementa memoria paginada:) Tj
+/F1 10 Tf
+1 0 0 1 54 408 Tm
+(- Page hit.) Tj
+/F1 10 Tf
+1 0 0 1 54 394 Tm
+(- Page fault.) Tj
+/F1 10 Tf
+1 0 0 1 54 380 Tm
+(- Quadros limitados.) Tj
+/F1 10 Tf
+1 0 0 1 54 366 Tm
+(- Substituicao de paginas.) Tj
+/F1 10 Tf
+1 0 0 1 54 338 Tm
+(Algoritmos:) Tj
+/F1 10 Tf
+1 0 0 1 54 310 Tm
+(- FIFO: remove a pagina mais antiga.) Tj
+/F1 10 Tf
+1 0 0 1 54 296 Tm
+(- LRU: remove a menos usada recentemente.) Tj
+/F2 18 Tf
+1 0 0 1 54 240 Tm
+(Slide 10 - Demonstracao pratica) Tj
+/F1 10 Tf
+1 0 0 1 54 204 Tm
+(Sequencia sugerida:) Tj
+/F1 10 Tf
+1 0 0 1 54 176 Tm
+(- Criar/listar processos.) Tj
+/F1 10 Tf
+1 0 0 1 54 162 Tm
+(- Alterar estado e prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 148 Tm
+(- Rodar Round Robin e EDF.) Tj
+/F1 10 Tf
+1 0 0 1 54 134 Tm
+(- Comparar escalonadores.) Tj
+/F1 10 Tf
+1 0 0 1 54 120 Tm
+(- Mostrar corrida e mutex.) Tj
+/F1 10 Tf
+1 0 0 1 54 106 Tm
+(- Mostrar produtor-consumidor.) Tj
+/F1 10 Tf
+1 0 0 1 54 92 Tm
+(- Mostrar deadlock.) Tj
+/F1 10 Tf
+1 0 0 1 54 78 Tm
+(- Mostrar FIFO e LRU.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1939 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- Mostrar comparacao automatica dos escalonadores.) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(- Gerar relatorio PDF e graficos.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(- Mostrar monitor visual em tempo real.) Tj
+/F2 18 Tf
+1 0 0 1 54 704 Tm
+(Slide 11 - Estatisticas e comparacao) Tj
+/F1 10 Tf
+1 0 0 1 54 668 Tm
+(Metricas adicionadas:) Tj
+/F1 10 Tf
+1 0 0 1 54 640 Tm
+(- Tempo medio de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 626 Tm
+(- Tempo medio de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 612 Tm
+(- Turnaround medio.) Tj
+/F1 10 Tf
+1 0 0 1 54 598 Tm
+(- Throughput.) Tj
+/F1 10 Tf
+1 0 0 1 54 584 Tm
+(- Processos concluidos.) Tj
+/F1 10 Tf
+1 0 0 1 54 570 Tm
+(- Deadlines cumpridas e perdidas.) Tj
+/F1 10 Tf
+1 0 0 1 54 542 Tm
+(Comparacao automatica:) Tj
+/F1 10 Tf
+1 0 0 1 54 514 Tm
+(- FIFO.) Tj
+/F1 10 Tf
+1 0 0 1 54 500 Tm
+(- Round Robin.) Tj
+/F1 10 Tf
+1 0 0 1 54 486 Tm
+(- Prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 472 Tm
+(- EDF.) Tj
+/F1 10 Tf
+1 0 0 1 54 458 Tm
+(- SJF.) Tj
+/F2 18 Tf
+1 0 0 1 54 402 Tm
+(Slide 12 - Relatorio e graficos) Tj
+/F1 10 Tf
+1 0 0 1 54 366 Tm
+(- Opcao 15 gera relatorio PDF.) Tj
+/F1 10 Tf
+1 0 0 1 54 352 Tm
+(- O relatorio inclui cenario, algoritmos, tabelas, metricas e conclusao automatica.) Tj
+/F1 10 Tf
+1 0 0 1 54 338 Tm
+(- Com matplotlib instalado, gera graficos comparativos.) Tj
+/F1 10 Tf
+1 0 0 1 54 324 Tm
+(- Graficos: espera, resposta, turnaround, throughput e deadlines.) Tj
+/F2 18 Tf
+1 0 0 1 54 268 Tm
+(Slide 13 - Monitor visual) Tj
+/F1 10 Tf
+1 0 0 1 54 232 Tm
+(- Opcao 16 mostra snapshots em tempo real.) Tj
+/F1 10 Tf
+1 0 0 1 54 218 Tm
+(- READY.) Tj
+/F1 10 Tf
+1 0 0 1 54 204 Tm
+(- RUNNING.) Tj
+/F1 10 Tf
+1 0 0 1 54 190 Tm
+(- BLOCKED.) Tj
+/F1 10 Tf
+1 0 0 1 54 176 Tm
+(- FINISHED.) Tj
+/F1 10 Tf
+1 0 0 1 54 162 Tm
+(- Fila estimada do escalonador.) Tj
+/F1 10 Tf
+1 0 0 1 54 148 Tm
+(- Uso de memoria.) Tj
+/F1 10 Tf
+1 0 0 1 54 134 Tm
+(- Recursos compartilhados.) Tj
+/F2 18 Tf
+1 0 0 1 54 78 Tm
+(Slide 14 - Analise) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 925 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(- EDF e o mais alinhado a tempo real por considerar deadlines.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(- Round Robin melhora distribuicao de CPU.) Tj
+/F1 10 Tf
+1 0 0 1 54 746 Tm
+(- Prioridade ajuda tarefas criticas, mas pode causar starvation.) Tj
+/F1 10 Tf
+1 0 0 1 54 732 Tm
+(- FIFO e simples, porem pouco flexivel.) Tj
+/F1 10 Tf
+1 0 0 1 54 718 Tm
+(- LRU tende a aproveitar melhor localidade de referencia na memoria.) Tj
+/F2 18 Tf
+1 0 0 1 54 662 Tm
+(Slide 15 - Conclusao) Tj
+/F1 10 Tf
+1 0 0 1 54 626 Tm
+(- O sistema implementa os conceitos principais da disciplina.) Tj
+/F1 10 Tf
+1 0 0 1 54 612 Tm
+(- A arquitetura foi modularizada por responsabilidade.) Tj
+/F1 10 Tf
+1 0 0 1 54 598 Tm
+(- As demos tornam visiveis concorrencia, deadlock, memoria, escalonamento e desempenho.) Tj
+/F1 10 Tf
+1 0 0 1 54 584 Tm
+(- O nucleo usa biblioteca padrao; matplotlib e usado apenas nos graficos opcionais.) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >>
+endobj
+14 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000002455 00000 n 
+0000002592 00000 n 
+0000004416 00000 n 
+0000004553 00000 n 
+0000006464 00000 n 
+0000006601 00000 n 
+0000008592 00000 n 
+0000008730 00000 n 
+0000009707 00000 n 
+0000009846 00000 n 
+0000009930 00000 n 
+trailer
+<< /Size 15 /Root 14 0 R >>
+startxref
+9981
+%%EOF

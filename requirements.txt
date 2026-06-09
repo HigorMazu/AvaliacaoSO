@@ -1,0 +1,5 @@
+# Recommended Python version: 3.10+
+#
+# The simulator core uses only the Python standard library.
+# Matplotlib is used by the optional chart/report feature.
+matplotlib>=3.8

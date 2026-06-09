@@ -1,0 +1,350 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 4366 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Relatorio de Auditoria - RTOS Simulator) Tj
+/F2 14 Tf
+1 0 0 1 54 752 Tm
+(Escopo) Tj
+/F1 10 Tf
+1 0 0 1 54 720 Tm
+(Auditoria realizada comparando codigo-fonte, documentacao, dependencias, estrutura e ZIP) Tj
+/F1 10 Tf
+1 0 0 1 54 706 Tm
+(final com os requisitos da avaliacao de Sistemas Operacionais de Tempo Real.) Tj
+/F2 14 Tf
+1 0 0 1 54 678 Tm
+(Status dos requisitos obrigatorios) Tj
+/F1 10 Tf
+1 0 0 1 54 646 Tm
+(| Requisito | Status | Evidencia |) Tj
+/F1 10 Tf
+1 0 0 1 54 632 Tm
+(|---|---|---|) Tj
+/F1 10 Tf
+1 0 0 1 54 618 Tm
+(| Simulador de Sistema Operacional de Tempo Real | Atendido | Tema e fluxo implementados em) Tj
+/F1 10 Tf
+1 0 0 1 54 604 Tm
+(README.md, demo.py e cli.py. |) Tj
+/F1 10 Tf
+1 0 0 1 54 590 Tm
+(| Criacao de processos | Atendido | ProcessManager.create_process e menu 1 - Create process.) Tj
+/F1 10 Tf
+1 0 0 1 54 576 Tm
+(|) Tj
+/F1 10 Tf
+1 0 0 1 54 562 Tm
+(| Finalizacao de processos | Atendido | terminate_process, finish e finalizacao automatica) Tj
+/F1 10 Tf
+1 0 0 1 54 548 Tm
+(no SimulationEngine. |) Tj
+/F1 10 Tf
+1 0 0 1 54 534 Tm
+(| Alteracao de estados | Atendido | Estados NEW, READY, RUNNING, BLOCKED, FINISHED em) Tj
+/F1 10 Tf
+1 0 0 1 54 520 Tm
+(models.py. |) Tj
+/F1 10 Tf
+1 0 0 1 54 506 Tm
+(| Bloqueio e desbloqueio | Atendido | block_process, unblock_process e menus 3/4. |) Tj
+/F1 10 Tf
+1 0 0 1 54 492 Tm
+(| Controle de prioridades | Atendido | Campo priority, change_priority e escalonador por) Tj
+/F1 10 Tf
+1 0 0 1 54 478 Tm
+(prioridade. |) Tj
+/F1 10 Tf
+1 0 0 1 54 464 Tm
+(| PID | Atendido | PIDs gerados por itertools.count no ProcessManager. |) Tj
+/F1 10 Tf
+1 0 0 1 54 450 Tm
+(| Prioridade | Atendido | Campo obrigatorio no processo e exibicao na tabela. |) Tj
+/F1 10 Tf
+1 0 0 1 54 436 Tm
+(| Tempo de execucao | Atendido | total_time, remaining_time e execute. |) Tj
+/F1 10 Tf
+1 0 0 1 54 422 Tm
+(| Estado do processo | Atendido | ProcessState e tabela de processos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 408 Tm
+(| Deadline ou quantum | Atendido | Ambos implementados: deadline e quantum. |) Tj
+/F1 10 Tf
+1 0 0 1 54 394 Tm
+(| Multithreading real da linguagem | Atendido | SimulationEngine, ProcessMonitor e demos com) Tj
+/F1 10 Tf
+1 0 0 1 54 380 Tm
+(threading.Thread. |) Tj
+/F1 10 Tf
+1 0 0 1 54 366 Tm
+(| Concorrencia | Atendido | Demos de corrida, produtor-consumidor e motor/monitor) Tj
+/F1 10 Tf
+1 0 0 1 54 352 Tm
+(concorrentes. |) Tj
+/F1 10 Tf
+1 0 0 1 54 338 Tm
+(| Compartilhamento de recursos | Atendido | Contador, buffer, log e locks de recursos) Tj
+/F1 10 Tf
+1 0 0 1 54 324 Tm
+(compartilhados. |) Tj
+/F1 10 Tf
+1 0 0 1 54 310 Tm
+(| Pelo menos 2 escalonadores | Atendido | FIFO, Round Robin, Prioridade, EDF e SJF. |) Tj
+/F1 10 Tf
+1 0 0 1 54 296 Tm
+(| Fila/ordem de execucao | Atendido | Round Robin mantem fila interna; eventos exibem ordem) Tj
+/F1 10 Tf
+1 0 0 1 54 282 Tm
+(de execucao. |) Tj
+/F1 10 Tf
+1 0 0 1 54 268 Tm
+(| Tempo de espera | Atendido | Campo waiting_time calculado no motor. |) Tj
+/F1 10 Tf
+1 0 0 1 54 254 Tm
+(| Tempo de resposta | Atendido | Campo response_time registrado na primeira execucao. |) Tj
+/F1 10 Tf
+1 0 0 1 54 240 Tm
+(| Processos concluidos | Atendido | Estado FINISHED e finish_time exibidos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 226 Tm
+(| Mutex | Atendido | threading.Lock em contador, log, buffer e recursos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 212 Tm
+(| Semaforos | Atendido | BoundedBuffer usa threading.Semaphore. |) Tj
+/F1 10 Tf
+1 0 0 1 54 198 Tm
+(| Condicao de corrida | Atendido | run_race_condition_demo compara contador sem/com mutex. |) Tj
+/F1 10 Tf
+1 0 0 1 54 184 Tm
+(| Protecao de recurso compartilhado | Atendido | Locks em contador seguro, log, buffer e) Tj
+/F1 10 Tf
+1 0 0 1 54 170 Tm
+(gerenciador de processos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 156 Tm
+(| Cenario de sincronizacao | Atendido | Produtor-consumidor com buffer limitado. |) Tj
+/F1 10 Tf
+1 0 0 1 54 142 Tm
+(| Simulacao ou prevencao de deadlock | Atendido | run_deadlock_demo simula espera circular e) Tj
+/F1 10 Tf
+1 0 0 1 54 128 Tm
+(previne por ordenacao. |) Tj
+/F1 10 Tf
+1 0 0 1 54 114 Tm
+(| Implementacao propria | Atendido | Algoritmos escritos no projeto; apenas biblioteca) Tj
+/F1 10 Tf
+1 0 0 1 54 100 Tm
+(padrao usada. |) Tj
+/F1 10 Tf
+1 0 0 1 54 86 Tm
+(| Modularizacao | Atendido | Codigo separado em modelos, gerencia, escalonadores, memoria,) Tj
+/F1 10 Tf
+1 0 0 1 54 72 Tm
+(recursos, simulacao e CLI. |) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3597 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(| Interface por terminal | Atendido | Menu navegavel em cli.py. |) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(| Exibicao de estados/resultados | Atendido | Tabela de processos, logs, estatisticas e) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(demos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 746 Tm
+(| Gerenciamento de memoria na demonstracao | Atendido | MemoryManager, page hit/fault, FIFO) Tj
+/F1 10 Tf
+1 0 0 1 54 732 Tm
+(e LRU. |) Tj
+/F2 14 Tf
+1 0 0 1 54 704 Tm
+(Consistencia entre artefatos) Tj
+/F1 10 Tf
+1 0 0 1 54 672 Tm
+(| Item | Status | Observacao |) Tj
+/F1 10 Tf
+1 0 0 1 54 658 Tm
+(|---|---|---|) Tj
+/F1 10 Tf
+1 0 0 1 54 644 Tm
+(| Codigo-fonte x Documento tecnico | Atendido | Documento descreve apenas funcionalidades) Tj
+/F1 10 Tf
+1 0 0 1 54 630 Tm
+(presentes no codigo. |) Tj
+/F1 10 Tf
+1 0 0 1 54 616 Tm
+(| Codigo-fonte x Slides | Atendido | Slides citam os mesmos modulos e algoritmos) Tj
+/F1 10 Tf
+1 0 0 1 54 602 Tm
+(implementados. |) Tj
+/F1 10 Tf
+1 0 0 1 54 588 Tm
+(| README x Estrutura | Atendido | README atualizado com docs/pdf/, src/, run.py e) Tj
+/F1 10 Tf
+1 0 0 1 54 574 Tm
+(dependencias. |) Tj
+/F1 10 Tf
+1 0 0 1 54 560 Tm
+(| Dependencias x Codigo | Atendido | requirements.txt informa uso exclusivo da biblioteca) Tj
+/F1 10 Tf
+1 0 0 1 54 546 Tm
+(padrao. |) Tj
+/F1 10 Tf
+1 0 0 1 54 532 Tm
+(| ZIP x Entregaveis | Atendido apos correcao | ZIP final foi reduzido aos entregaveis) Tj
+/F1 10 Tf
+1 0 0 1 54 518 Tm
+(obrigatorios. |) Tj
+/F2 14 Tf
+1 0 0 1 54 490 Tm
+(Itens corrigidos) Tj
+/F1 10 Tf
+1 0 0 1 54 458 Tm
+(- README atualizado para orientar execucao do zero apos extrair o ZIP.) Tj
+/F1 10 Tf
+1 0 0 1 54 444 Tm
+(- README atualizado para apontar explicitamente docs/pdf/documento_tecnico.pdf e) Tj
+/F1 10 Tf
+1 0 0 1 54 430 Tm
+(docs/pdf/slides.pdf.) Tj
+/F1 10 Tf
+1 0 0 1 54 416 Tm
+(- Documento tecnico ajustado para conter secoes explicitas de Algoritmos utilizados e) Tj
+/F1 10 Tf
+1 0 0 1 54 402 Tm
+(ExplicaÁ„o tÈcnica.) Tj
+/F1 10 Tf
+1 0 0 1 54 388 Tm
+(- Documento tecnico confirmado com Dificuldades Encontradas e Conclus„o.) Tj
+/F1 10 Tf
+1 0 0 1 54 374 Tm
+(- PDFs do documento tecnico e dos slides regenerados apos ajustes.) Tj
+/F1 10 Tf
+1 0 0 1 54 360 Tm
+(- ZIP final recompactado com estrutura correta e somente entregaveis relevantes.) Tj
+/F2 14 Tf
+1 0 0 1 54 332 Tm
+(Itens ja conformes) Tj
+/F1 10 Tf
+1 0 0 1 54 300 Tm
+(- Codigo compila sem erro.) Tj
+/F1 10 Tf
+1 0 0 1 54 286 Tm
+(- Menu abre corretamente por python run.py.) Tj
+/F1 10 Tf
+1 0 0 1 54 272 Tm
+(- Demos obrigatorias executam: FIFO, Round Robin, EDF, mutex, semaforos, deadlock e memoria) Tj
+/F1 10 Tf
+1 0 0 1 54 258 Tm
+(FIFO/LRU.) Tj
+/F1 10 Tf
+1 0 0 1 54 244 Tm
+(- Projeto usa apenas biblioteca padrao.) Tj
+/F1 10 Tf
+1 0 0 1 54 230 Tm
+(- Separacao de responsabilidades esta clara.) Tj
+/F1 10 Tf
+1 0 0 1 54 216 Tm
+(- Materiais de apoio existem fora do pacote final para preparacao da equipe.) Tj
+/F2 14 Tf
+1 0 0 1 54 188 Tm
+(Possiveis riscos para a avaliacao) Tj
+/F1 10 Tf
+1 0 0 1 54 156 Tm
+(- A demonstracao de deadlock usa timeout para evitar travar o programa. Isso deve ser) Tj
+/F1 10 Tf
+1 0 0 1 54 142 Tm
+(explicado como simulacao controlada de uma espera circular.) Tj
+/F1 10 Tf
+1 0 0 1 54 128 Tm
+(- A fila de execucao aparece principalmente pelos eventos/logs da simulacao. Durante a) Tj
+/F1 10 Tf
+1 0 0 1 54 114 Tm
+(apresentacao, e importante mostrar a ordem dos eventos para evidenciar o escalonamento.) Tj
+/F1 10 Tf
+1 0 0 1 54 100 Tm
+(- O projeto e via terminal, nao grafico. Isso atende ao enunciado, mas a fluidez visual) Tj
+/F1 10 Tf
+1 0 0 1 54 86 Tm
+(depende da clareza da demonstracao no menu.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 594 >>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 788 Tm
+(Recomendacoes antes da entrega final) Tj
+/F1 10 Tf
+1 0 0 1 54 756 Tm
+(- Testar python run.py no computador que sera usado em sala.) Tj
+/F1 10 Tf
+1 0 0 1 54 742 Tm
+(- Demonstrar a opcao 14 - Complete automatic demo antes da apresentacao para confirmar) Tj
+/F1 10 Tf
+1 0 0 1 54 728 Tm
+(ambiente.) Tj
+/F1 10 Tf
+1 0 0 1 54 714 Tm
+(- Na apresentacao, dividir as falas por modulo: processos, escalonamento, concorrencia,) Tj
+/F1 10 Tf
+1 0 0 1 54 700 Tm
+(memoria e deadlock.) Tj
+/F1 10 Tf
+1 0 0 1 54 686 Tm
+(- Entregar o ZIP final RTOS_Simulator_AvaliacaoSO.zip.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000004578 00000 n 
+0000004714 00000 n 
+0000008363 00000 n 
+0000008499 00000 n 
+0000009144 00000 n 
+0000009280 00000 n 
+0000009349 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+9399
+%%EOF

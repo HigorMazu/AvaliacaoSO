@@ -1,0 +1,197 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3097 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Perguntas Tecnicas e Respostas) Tj
+/F2 14 Tf
+1 0 0 1 54 752 Tm
+(Qual algoritmo de escalonamento foi utilizado e por que?) Tj
+/F1 10 Tf
+1 0 0 1 54 720 Tm
+(O projeto implementa FIFO, Round Robin, Prioridade, EDF e SJF. Para tempo real, o EDF e o) Tj
+/F1 10 Tf
+1 0 0 1 54 706 Tm
+(mais adequado porque escolhe o processo com deadline mais proximo. Round Robin tambem foi) Tj
+/F1 10 Tf
+1 0 0 1 54 692 Tm
+(usado para demonstrar compartilhamento justo de CPU por quantum.) Tj
+/F2 14 Tf
+1 0 0 1 54 664 Tm
+(Como ocorre a sincronizacao entre threads?) Tj
+/F1 10 Tf
+1 0 0 1 54 632 Tm
+(A sincronizacao ocorre com threading.Lock e threading.Semaphore. Locks protegem regioes) Tj
+/F1 10 Tf
+1 0 0 1 54 618 Tm
+(criticas, como contador compartilhado, log e buffer. Semaforos coordenam produtor-) Tj
+/F1 10 Tf
+1 0 0 1 54 604 Tm
+(consumidor.) Tj
+/F2 14 Tf
+1 0 0 1 54 576 Tm
+(Onde existem regioes criticas?) Tj
+/F1 10 Tf
+1 0 0 1 54 544 Tm
+(Regioes criticas aparecem no contador compartilhado, na fila do buffer, no log e nas) Tj
+/F1 10 Tf
+1 0 0 1 54 530 Tm
+(estruturas do gerenciador de processos. Elas sao protegidas por mutex para evitar) Tj
+/F1 10 Tf
+1 0 0 1 54 516 Tm
+(atualizacoes simultaneas incorretas.) Tj
+/F2 14 Tf
+1 0 0 1 54 488 Tm
+(Como o deadlock foi tratado?) Tj
+/F1 10 Tf
+1 0 0 1 54 456 Tm
+(O deadlock e simulado com duas threads pegando recursos em ordem inversa. O sistema usa) Tj
+/F1 10 Tf
+1 0 0 1 54 442 Tm
+(timeout para detectar que uma espera circular ocorreria. A prevencao e feita adquirindo) Tj
+/F1 10 Tf
+1 0 0 1 54 428 Tm
+(todos os recursos em uma ordem global fixa.) Tj
+/F2 14 Tf
+1 0 0 1 54 400 Tm
+(Como ocorre a substituicao de paginas?) Tj
+/F1 10 Tf
+1 0 0 1 54 368 Tm
+(Quando a memoria esta cheia e uma nova pagina precisa entrar, o MemoryManager escolhe uma) Tj
+/F1 10 Tf
+1 0 0 1 54 354 Tm
+(vitima. Em FIFO, sai a pagina carregada ha mais tempo. Em LRU, sai a pagina usada menos) Tj
+/F1 10 Tf
+1 0 0 1 54 340 Tm
+(recentemente.) Tj
+/F2 14 Tf
+1 0 0 1 54 312 Tm
+(Qual a diferenca entre FIFO e LRU?) Tj
+/F1 10 Tf
+1 0 0 1 54 280 Tm
+(FIFO considera apenas a ordem de chegada da pagina na memoria. LRU considera historico de) Tj
+/F1 10 Tf
+1 0 0 1 54 266 Tm
+(uso recente. Por isso, LRU costuma ser melhor quando ha localidade de referencia, mas) Tj
+/F1 10 Tf
+1 0 0 1 54 252 Tm
+(precisa manter informacao de ultimo acesso.) Tj
+/F2 14 Tf
+1 0 0 1 54 224 Tm
+(Como o sistema evita condicao de corrida?) Tj
+/F1 10 Tf
+1 0 0 1 54 192 Tm
+(O sistema evita corrida usando threading.Lock. Na demo, a versao sem mutex perde) Tj
+/F1 10 Tf
+1 0 0 1 54 178 Tm
+(incrementos. A versao segura envolve a leitura, soma e escrita do contador dentro do lock.) Tj
+/F2 14 Tf
+1 0 0 1 54 150 Tm
+(Qual a complexidade do algoritmo implementado?) Tj
+/F1 10 Tf
+1 0 0 1 54 118 Tm
+(Na implementacao atual, FIFO, Prioridade, EDF e SJF fazem selecao em O\(n\), onde n e o numero) Tj
+/F1 10 Tf
+1 0 0 1 54 104 Tm
+(de processos prontos. Round Robin mantem uma fila e tambem sincroniza os prontos em O\(n\).) Tj
+/F1 10 Tf
+1 0 0 1 54 90 Tm
+(LRU escolhe vitima em O\(f\), onde f e o numero de quadros.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1572 >>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 788 Tm
+(Como ocorre o gerenciamento da memoria?) Tj
+/F1 10 Tf
+1 0 0 1 54 756 Tm
+(Cada processo possui uma sequencia de paginas. A cada tick, o processo solicita uma pagina.) Tj
+/F1 10 Tf
+1 0 0 1 54 742 Tm
+(O gerenciador verifica hit ou page fault. Se faltar espaco, usa FIFO ou LRU para substituir) Tj
+/F1 10 Tf
+1 0 0 1 54 728 Tm
+(uma pagina.) Tj
+/F2 14 Tf
+1 0 0 1 54 700 Tm
+(Como funciona o compartilhamento de recursos?) Tj
+/F1 10 Tf
+1 0 0 1 54 668 Tm
+(Recursos como leito e ventilador sao representados por locks. Um processo precisa adquirir) Tj
+/F1 10 Tf
+1 0 0 1 54 654 Tm
+(os locks antes de usar os recursos. Para evitar deadlock, a versao segura adquire os locks) Tj
+/F1 10 Tf
+1 0 0 1 54 640 Tm
+(em ordem definida.) Tj
+/F2 14 Tf
+1 0 0 1 54 612 Tm
+(O que e tempo de resposta?) Tj
+/F1 10 Tf
+1 0 0 1 54 580 Tm
+(E o tempo entre a criacao do processo e a primeira vez em que ele recebe CPU. No simulador,) Tj
+/F1 10 Tf
+1 0 0 1 54 566 Tm
+(esse valor e registrado quando o processo entra em RUNNING pela primeira vez.) Tj
+/F2 14 Tf
+1 0 0 1 54 538 Tm
+(O que e tempo de espera?) Tj
+/F1 10 Tf
+1 0 0 1 54 506 Tm
+(E o tempo em que o processo permanece pronto, aguardando CPU. O simulador incrementa esse) Tj
+/F1 10 Tf
+1 0 0 1 54 492 Tm
+(valor para processos em READY que nao foram escolhidos no tick.) Tj
+/F2 14 Tf
+1 0 0 1 54 464 Tm
+(O que e deadline perdida?) Tj
+/F1 10 Tf
+1 0 0 1 54 432 Tm
+(Uma deadline e perdida quando o processo termina depois do prazo definido. O simulador) Tj
+/F1 10 Tf
+1 0 0 1 54 418 Tm
+(compara finish_time com deadline.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000003309 00000 n 
+0000003445 00000 n 
+0000005069 00000 n 
+0000005205 00000 n 
+0000005268 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+5317
+%%EOF

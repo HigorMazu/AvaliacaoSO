@@ -1,0 +1,674 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2818 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Documento Tecnico - RTOS Simulator) Tj
+/F2 14 Tf
+1 0 0 1 54 752 Tm
+(1. Descricao do sistema) Tj
+/F1 10 Tf
+1 0 0 1 54 720 Tm
+(O projeto implementa um simulador de Sistema Operacional de Tempo Real usando Python. A) Tj
+/F1 10 Tf
+1 0 0 1 54 706 Tm
+(tematica escolhida foi uma central hospitalar em tempo real, na qual processos simulam) Tj
+/F1 10 Tf
+1 0 0 1 54 692 Tm
+(tarefas criticas como Alarme de Emergencia, Ventilador Mecanico, Monitor Cardiaco, Controle) Tj
+/F1 10 Tf
+1 0 0 1 54 678 Tm
+(de Medicamentos, Tomografia e Prontuario Eletronico.) Tj
+/F1 10 Tf
+1 0 0 1 54 650 Tm
+(O objetivo e demonstrar, de forma pratica, conceitos de sistemas operacionais: gerencia de) Tj
+/F1 10 Tf
+1 0 0 1 54 636 Tm
+(processos, escalonamento, concorrencia, sincronizacao, deadlock, memoria e compartilhamento) Tj
+/F1 10 Tf
+1 0 0 1 54 622 Tm
+(de recursos.) Tj
+/F2 14 Tf
+1 0 0 1 54 594 Tm
+(2. Arquitetura do projeto) Tj
+/F1 10 Tf
+1 0 0 1 54 562 Tm
+(O sistema foi dividido por responsabilidade:) Tj
+/F1 10 Tf
+1 0 0 1 54 534 Tm
+(- models.py: define o processo e seus estados.) Tj
+/F1 10 Tf
+1 0 0 1 54 520 Tm
+(- process_manager.py: gerencia criacao, bloqueio, desbloqueio, prioridade e finalizacao.) Tj
+/F1 10 Tf
+1 0 0 1 54 506 Tm
+(- schedulers.py: implementa os algoritmos de escalonamento.) Tj
+/F1 10 Tf
+1 0 0 1 54 492 Tm
+(- simulation.py: executa o ciclo de simulacao em uma thread real.) Tj
+/F1 10 Tf
+1 0 0 1 54 478 Tm
+(- metrics.py: calcula estatisticas avancadas dos escalonadores.) Tj
+/F1 10 Tf
+1 0 0 1 54 464 Tm
+(- reporting.py: compara algoritmos, gera graficos e exporta relatorio.) Tj
+/F1 10 Tf
+1 0 0 1 54 450 Tm
+(- memory.py: gerencia memoria paginada com FIFO e LRU.) Tj
+/F1 10 Tf
+1 0 0 1 54 436 Tm
+(- resources.py: implementa recursos compartilhados, mutex, semaforos e deadlock.) Tj
+/F1 10 Tf
+1 0 0 1 54 422 Tm
+(- demo.py: agrupa cenarios demonstraveis.) Tj
+/F1 10 Tf
+1 0 0 1 54 408 Tm
+(- cli.py: oferece interface via terminal.) Tj
+/F2 14 Tf
+1 0 0 1 54 380 Tm
+(3. Funcionalidades implementadas) Tj
+/F2 12 Tf
+1 0 0 1 54 348 Tm
+(Gerencia de processos) Tj
+/F1 10 Tf
+1 0 0 1 54 318 Tm
+(Cada processo possui:) Tj
+/F1 10 Tf
+1 0 0 1 54 290 Tm
+(- PID.) Tj
+/F1 10 Tf
+1 0 0 1 54 276 Tm
+(- Nome.) Tj
+/F1 10 Tf
+1 0 0 1 54 262 Tm
+(- Prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 248 Tm
+(- Tempo total de execucao.) Tj
+/F1 10 Tf
+1 0 0 1 54 234 Tm
+(- Tempo restante.) Tj
+/F1 10 Tf
+1 0 0 1 54 220 Tm
+(- Deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 206 Tm
+(- Quantum.) Tj
+/F1 10 Tf
+1 0 0 1 54 192 Tm
+(- Estado.) Tj
+/F1 10 Tf
+1 0 0 1 54 178 Tm
+(- Tempo de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 164 Tm
+(- Tempo de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 150 Tm
+(- Sequencia de paginas de memoria.) Tj
+/F1 10 Tf
+1 0 0 1 54 122 Tm
+(Estados implementados:) Tj
+/F1 10 Tf
+1 0 0 1 54 94 Tm
+(- NEW.) Tj
+/F1 10 Tf
+1 0 0 1 54 80 Tm
+(- READY.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2920 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- RUNNING.) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(- BLOCKED.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(- FINISHED.) Tj
+/F1 10 Tf
+1 0 0 1 54 732 Tm
+(O menu permite criar, listar, bloquear, desbloquear, alterar prioridade e finalizar) Tj
+/F1 10 Tf
+1 0 0 1 54 718 Tm
+(processos.) Tj
+/F1 10 Tf
+1 0 0 1 54 690 Tm
+(O cenario hospitalar padrao usa processos com prioridades e deadlines coerentes:) Tj
+/F1 10 Tf
+1 0 0 1 54 662 Tm
+(| Processo | Prioridade | Execucao | Deadline | Quantum |) Tj
+/F1 10 Tf
+1 0 0 1 54 648 Tm
+(|---|---:|---:|---:|---:|) Tj
+/F1 10 Tf
+1 0 0 1 54 634 Tm
+(| Alarme Emergencia | 1 | 2 | 3 | 1 |) Tj
+/F1 10 Tf
+1 0 0 1 54 620 Tm
+(| Ventilador Mecanico | 1 | 4 | 7 | 1 |) Tj
+/F1 10 Tf
+1 0 0 1 54 606 Tm
+(| Monitor Cardiaco | 2 | 5 | 9 | 1 |) Tj
+/F1 10 Tf
+1 0 0 1 54 592 Tm
+(| Controle Medicamentos | 2 | 4 | 16 | 1 |) Tj
+/F1 10 Tf
+1 0 0 1 54 578 Tm
+(| Tomografia | 4 | 7 | 13 | 2 |) Tj
+/F1 10 Tf
+1 0 0 1 54 564 Tm
+(| Prontuario Eletronico | 5 | 3 | 28 | 2 |) Tj
+/F2 12 Tf
+1 0 0 1 54 536 Tm
+(Threads e multithreading) Tj
+/F1 10 Tf
+1 0 0 1 54 506 Tm
+(O projeto usa threading.Thread em varios pontos:) Tj
+/F1 10 Tf
+1 0 0 1 54 478 Tm
+(- SimulationEngine: thread que executa o escalonador.) Tj
+/F1 10 Tf
+1 0 0 1 54 464 Tm
+(- ProcessMonitor: thread de monitoramento em background.) Tj
+/F1 10 Tf
+1 0 0 1 54 450 Tm
+(- Demos de corrida: varias threads acessando o mesmo contador.) Tj
+/F1 10 Tf
+1 0 0 1 54 436 Tm
+(- Produtor-consumidor: produtores e consumidores executando em paralelo.) Tj
+/F1 10 Tf
+1 0 0 1 54 422 Tm
+(- Deadlock: duas threads disputando recursos em ordem inversa.) Tj
+/F2 12 Tf
+1 0 0 1 54 394 Tm
+(Escalonamento) Tj
+/F1 10 Tf
+1 0 0 1 54 364 Tm
+(Foram implementados cinco escalonadores:) Tj
+/F1 10 Tf
+1 0 0 1 54 336 Tm
+(- FIFO: executa primeiro o processo criado antes.) Tj
+/F1 10 Tf
+1 0 0 1 54 322 Tm
+(- Round Robin: alterna os processos por quantum.) Tj
+/F1 10 Tf
+1 0 0 1 54 308 Tm
+(- Prioridade: menor numero significa maior prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 294 Tm
+(- EDF: escolhe o processo com menor deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 280 Tm
+(- SJF: escolhe o menor tempo restante.) Tj
+/F1 10 Tf
+1 0 0 1 54 252 Tm
+(O simulador exibe:) Tj
+/F1 10 Tf
+1 0 0 1 54 224 Tm
+(- Fila/ordem de execucao.) Tj
+/F1 10 Tf
+1 0 0 1 54 210 Tm
+(- Estados READY, RUNNING, BLOCKED e FINISHED.) Tj
+/F1 10 Tf
+1 0 0 1 54 196 Tm
+(- Tempo de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 182 Tm
+(- Tempo de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 168 Tm
+(- Processos concluidos.) Tj
+/F1 10 Tf
+1 0 0 1 54 154 Tm
+(- Deadlines atendidas ou perdidas.) Tj
+/F2 12 Tf
+1 0 0 1 54 126 Tm
+(Concorrencia e exclusao mutua) Tj
+/F1 10 Tf
+1 0 0 1 54 96 Tm
+(A demo de corrida mostra o problema de uma regiao critica sem protecao. Varias threads) Tj
+/F1 10 Tf
+1 0 0 1 54 82 Tm
+(incrementam o mesmo contador. Sem mutex, incrementos sao perdidos. Com threading.Lock, o) Tj
+/F1 10 Tf
+1 0 0 1 54 68 Tm
+(resultado final fica correto.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2556 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 54 774 Tm
+(Sincronizacao com semaforos) Tj
+/F1 10 Tf
+1 0 0 1 54 744 Tm
+(A demo produtor-consumidor usa um buffer limitado:) Tj
+/F1 10 Tf
+1 0 0 1 54 716 Tm
+(- Um semaforo controla espacos vazios.) Tj
+/F1 10 Tf
+1 0 0 1 54 702 Tm
+(- Outro semaforo controla itens disponiveis.) Tj
+/F1 10 Tf
+1 0 0 1 54 688 Tm
+(- Um mutex protege a fila interna.) Tj
+/F1 10 Tf
+1 0 0 1 54 660 Tm
+(Esse cenario demonstra coordenacao entre threads e evita acesso simultaneo incorreto.) Tj
+/F2 12 Tf
+1 0 0 1 54 632 Tm
+(Deadlock) Tj
+/F1 10 Tf
+1 0 0 1 54 602 Tm
+(O sistema simula dois processos tentando obter dois recursos em ordens opostas:) Tj
+/F1 10 Tf
+1 0 0 1 54 574 Tm
+(- Processo 1: ventilador depois leito.) Tj
+/F1 10 Tf
+1 0 0 1 54 560 Tm
+(- Processo 2: leito depois ventilador.) Tj
+/F1 10 Tf
+1 0 0 1 54 532 Tm
+(Esse caso representa uma espera circular. O simulador usa timeout para detectar que o) Tj
+/F1 10 Tf
+1 0 0 1 54 518 Tm
+(deadlock ocorreria. Depois demonstra a prevencao por ordenacao global: todos os processos) Tj
+/F1 10 Tf
+1 0 0 1 54 504 Tm
+(devem adquirir recursos na mesma ordem.) Tj
+/F2 12 Tf
+1 0 0 1 54 476 Tm
+(Memoria) Tj
+/F1 10 Tf
+1 0 0 1 54 446 Tm
+(A memoria simula quadros de pagina fixos. Quando um processo solicita uma pagina:) Tj
+/F1 10 Tf
+1 0 0 1 54 418 Tm
+(- Se a pagina ja esta carregada, ocorre hit.) Tj
+/F1 10 Tf
+1 0 0 1 54 404 Tm
+(- Se nao esta carregada, ocorre page fault.) Tj
+/F1 10 Tf
+1 0 0 1 54 390 Tm
+(- Se a memoria esta cheia, uma pagina e substituida.) Tj
+/F1 10 Tf
+1 0 0 1 54 362 Tm
+(Algoritmos:) Tj
+/F1 10 Tf
+1 0 0 1 54 334 Tm
+(- FIFO: remove a pagina carregada ha mais tempo.) Tj
+/F1 10 Tf
+1 0 0 1 54 320 Tm
+(- LRU: remove a pagina menos usada recentemente.) Tj
+/F2 12 Tf
+1 0 0 1 54 292 Tm
+(Estatisticas avancadas) Tj
+/F1 10 Tf
+1 0 0 1 54 262 Tm
+(O modulo metrics.py calcula:) Tj
+/F1 10 Tf
+1 0 0 1 54 234 Tm
+(- Tempo medio de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 220 Tm
+(- Tempo medio de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 206 Tm
+(- Tempo medio de turnaround.) Tj
+/F1 10 Tf
+1 0 0 1 54 192 Tm
+(- Throughput.) Tj
+/F1 10 Tf
+1 0 0 1 54 178 Tm
+(- Quantidade de processos concluidos.) Tj
+/F1 10 Tf
+1 0 0 1 54 164 Tm
+(- Quantidade de deadlines cumpridas.) Tj
+/F1 10 Tf
+1 0 0 1 54 150 Tm
+(- Quantidade de deadlines perdidas.) Tj
+/F2 12 Tf
+1 0 0 1 54 122 Tm
+(Comparacao automatica) Tj
+/F1 10 Tf
+1 0 0 1 54 92 Tm
+(O modulo reporting.py executa o mesmo conjunto de processos nos escalonadores FIFO, Round) Tj
+/F1 10 Tf
+1 0 0 1 54 78 Tm
+(Robin, Prioridade, EDF e SJF. Ao final, exibe uma tabela comparativa com as metricas) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3401 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(coletadas, permitindo justificar tecnicamente qual algoritmo teve melhor desempenho em cada) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(criterio.) Tj
+/F2 12 Tf
+1 0 0 1 54 746 Tm
+(Graficos e relatorio) Tj
+/F1 10 Tf
+1 0 0 1 54 716 Tm
+(A opcao 15 do menu gera um relatorio em PDF em reports/rtos_scheduler_report.pdf. Quando) Tj
+/F1 10 Tf
+1 0 0 1 54 702 Tm
+(matplotlib esta instalado, tambem sao gerados graficos de:) Tj
+/F1 10 Tf
+1 0 0 1 54 674 Tm
+(- Tempo medio de espera.) Tj
+/F1 10 Tf
+1 0 0 1 54 660 Tm
+(- Tempo medio de resposta.) Tj
+/F1 10 Tf
+1 0 0 1 54 646 Tm
+(- Turnaround medio.) Tj
+/F1 10 Tf
+1 0 0 1 54 632 Tm
+(- Throughput.) Tj
+/F1 10 Tf
+1 0 0 1 54 618 Tm
+(- Deadlines cumpridas.) Tj
+/F2 12 Tf
+1 0 0 1 54 590 Tm
+(Monitoramento visual) Tj
+/F1 10 Tf
+1 0 0 1 54 560 Tm
+(A opcao 16 exibe snapshots em tempo real da simulacao, incluindo processos READY, RUNNING,) Tj
+/F1 10 Tf
+1 0 0 1 54 546 Tm
+(BLOCKED, FINISHED, fila estimada do escalonador, uso de memoria e recursos compartilhados.) Tj
+/F2 14 Tf
+1 0 0 1 54 518 Tm
+(4. Algoritmos utilizados) Tj
+/F1 10 Tf
+1 0 0 1 54 486 Tm
+(O projeto implementa diretamente os seguintes algoritmos e mecanismos:) Tj
+/F1 10 Tf
+1 0 0 1 54 458 Tm
+(- FIFO para escalonamento de processos.) Tj
+/F1 10 Tf
+1 0 0 1 54 444 Tm
+(- Round Robin com quantum configuravel.) Tj
+/F1 10 Tf
+1 0 0 1 54 430 Tm
+(- Escalonamento por prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 416 Tm
+(- EDF, escolhendo a tarefa com deadline mais proximo.) Tj
+/F1 10 Tf
+1 0 0 1 54 402 Tm
+(- SJF, escolhendo o menor tempo restante.) Tj
+/F1 10 Tf
+1 0 0 1 54 388 Tm
+(- FIFO para substituicao de paginas.) Tj
+/F1 10 Tf
+1 0 0 1 54 374 Tm
+(- LRU para substituicao de paginas.) Tj
+/F1 10 Tf
+1 0 0 1 54 360 Tm
+(- Mutex para exclusao mutua em regioes criticas.) Tj
+/F1 10 Tf
+1 0 0 1 54 346 Tm
+(- Semaforos para sincronizacao produtor-consumidor.) Tj
+/F1 10 Tf
+1 0 0 1 54 332 Tm
+(- Ordenacao global de recursos para prevencao de deadlock.) Tj
+/F1 10 Tf
+1 0 0 1 54 318 Tm
+(- Calculo de metricas agregadas para comparacao de desempenho.) Tj
+/F2 14 Tf
+1 0 0 1 54 290 Tm
+(5. ExplicaÁ„o tÈcnica) Tj
+/F1 10 Tf
+1 0 0 1 54 258 Tm
+(O ciclo de simulacao e executado por SimulationEngine, que roda em uma thread real. A cada) Tj
+/F1 10 Tf
+1 0 0 1 54 244 Tm
+(tick, o motor consulta o ProcessManager, recebe a lista de processos em READY, chama o) Tj
+/F1 10 Tf
+1 0 0 1 54 230 Tm
+(escalonador selecionado e move o processo escolhido para RUNNING.) Tj
+/F1 10 Tf
+1 0 0 1 54 202 Tm
+(Durante a execucao, o processo consome CPU de acordo com seu quantum, solicita uma pagina ao) Tj
+/F1 10 Tf
+1 0 0 1 54 188 Tm
+(MemoryManager e registra eventos em um log protegido por mutex. Se o tempo restante chega a) Tj
+/F1 10 Tf
+1 0 0 1 54 174 Tm
+(zero, o processo passa para FINISHED; caso contrario, retorna para READY.) Tj
+/F1 10 Tf
+1 0 0 1 54 146 Tm
+(O ProcessMonitor roda em background e registra periodicamente a quantidade de processos por) Tj
+/F1 10 Tf
+1 0 0 1 54 132 Tm
+(estado e os quadros de memoria carregados. As demonstracoes de concorrencia usam threads) Tj
+/F1 10 Tf
+1 0 0 1 54 118 Tm
+(reais para mostrar corrida, exclusao mutua, semaforos e disputa por recursos.) Tj
+/F1 10 Tf
+1 0 0 1 54 90 Tm
+(As estatisticas sao calculadas apos a execucao de cada algoritmo, usando os dados ja) Tj
+/F1 10 Tf
+1 0 0 1 54 76 Tm
+(registrados nos processos. A comparacao automatica recria o mesmo cenario inicial para cada) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2783 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(escalonador, garantindo que FIFO, Round Robin, Prioridade, EDF e SJF sejam avaliados nas) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(mesmas condicoes.) Tj
+/F2 14 Tf
+1 0 0 1 54 746 Tm
+(6. Analise de desempenho) Tj
+/F1 10 Tf
+1 0 0 1 54 714 Tm
+(Os algoritmos possuem caracteristicas diferentes:) Tj
+/F1 10 Tf
+1 0 0 1 54 686 Tm
+(- FIFO tem implementacao simples, mas pode prejudicar processos curtos ou urgentes.) Tj
+/F1 10 Tf
+1 0 0 1 54 672 Tm
+(- Round Robin distribui melhor a CPU, mas pode aumentar trocas de contexto.) Tj
+/F1 10 Tf
+1 0 0 1 54 658 Tm
+(- Prioridade favorece tarefas criticas, mas pode causar starvation em tarefas de baixa) Tj
+/F1 10 Tf
+1 0 0 1 54 644 Tm
+(prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 630 Tm
+(- EDF e adequado para tempo real porque considera deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 616 Tm
+(- SJF reduz tempo medio de espera, mas exige estimativa do tempo restante.) Tj
+/F1 10 Tf
+1 0 0 1 54 588 Tm
+(Complexidades principais:) Tj
+/F1 10 Tf
+1 0 0 1 54 560 Tm
+(- FIFO: selecao O\(n\) na implementacao atual.) Tj
+/F1 10 Tf
+1 0 0 1 54 546 Tm
+(- Round Robin: manutencao da fila O\(n\) para sincronizar processos prontos.) Tj
+/F1 10 Tf
+1 0 0 1 54 532 Tm
+(- Prioridade: selecao O\(n\).) Tj
+/F1 10 Tf
+1 0 0 1 54 518 Tm
+(- EDF: selecao O\(n\).) Tj
+/F1 10 Tf
+1 0 0 1 54 504 Tm
+(- SJF: selecao O\(n\).) Tj
+/F1 10 Tf
+1 0 0 1 54 490 Tm
+(- LRU: escolha de vitima O\(f\), onde f e o numero de quadros.) Tj
+/F1 10 Tf
+1 0 0 1 54 476 Tm
+(- Calculo de metricas: O\(n\), onde n e o numero de processos.) Tj
+/F2 14 Tf
+1 0 0 1 54 448 Tm
+(7. Bibliotecas utilizadas) Tj
+/F1 10 Tf
+1 0 0 1 54 416 Tm
+(O projeto usa apenas a biblioteca padrao do Python:) Tj
+/F1 10 Tf
+1 0 0 1 54 388 Tm
+(- threading.) Tj
+/F1 10 Tf
+1 0 0 1 54 374 Tm
+(- time.) Tj
+/F1 10 Tf
+1 0 0 1 54 360 Tm
+(- dataclasses.) Tj
+/F1 10 Tf
+1 0 0 1 54 346 Tm
+(- enum.) Tj
+/F1 10 Tf
+1 0 0 1 54 332 Tm
+(- collections.) Tj
+/F1 10 Tf
+1 0 0 1 54 318 Tm
+(- itertools.) Tj
+/F1 10 Tf
+1 0 0 1 54 304 Tm
+(- pathlib.) Tj
+/F1 10 Tf
+1 0 0 1 54 290 Tm
+(- textwrap.) Tj
+/F1 10 Tf
+1 0 0 1 54 262 Tm
+(Funcionalidade opcional:) Tj
+/F1 10 Tf
+1 0 0 1 54 234 Tm
+(- matplotlib, usado para gerar graficos do relatorio.) Tj
+/F1 10 Tf
+1 0 0 1 54 206 Tm
+(Nao foram usados simuladores prontos nem bibliotecas que implementem automaticamente os) Tj
+/F1 10 Tf
+1 0 0 1 54 192 Tm
+(algoritmos exigidos.) Tj
+/F2 14 Tf
+1 0 0 1 54 164 Tm
+(8. Dificuldades Encontradas) Tj
+/F1 10 Tf
+1 0 0 1 54 132 Tm
+(As principais dificuldades tecnicas do projeto sao:) Tj
+/F1 10 Tf
+1 0 0 1 54 104 Tm
+(- Manter estados de processos consistentes durante a execucao concorrente.) Tj
+/F1 10 Tf
+1 0 0 1 54 90 Tm
+(- Demonstrar condicao de corrida de forma simples e visivel.) Tj
+/F1 10 Tf
+1 0 0 1 54 76 Tm
+(- Separar simulacao didatica de execucao real da CPU.) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 745 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- Representar deadlock sem travar permanentemente o programa.) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(- Comparar FIFO e LRU com uma sequencia de paginas compreensivel.) Tj
+/F2 14 Tf
+1 0 0 1 54 746 Tm
+(9. Conclus„o) Tj
+/F1 10 Tf
+1 0 0 1 54 714 Tm
+(O projeto atende aos requisitos da avaliacao ao implementar um simulador modular, navegavel) Tj
+/F1 10 Tf
+1 0 0 1 54 700 Tm
+(por terminal e com demonstracoes praticas dos principais conceitos de sistemas operacionais) Tj
+/F1 10 Tf
+1 0 0 1 54 686 Tm
+(de tempo real. A central hospitalar mostra como tarefas criticas competem por CPU, memoria e) Tj
+/F1 10 Tf
+1 0 0 1 54 672 Tm
+(recursos compartilhados, exigindo escalonamento, sincronizacao e controle de concorrencia.) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+16 0 obj
+<< /Type /Catalog /Pages 15 0 R >>
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000003030 00000 n 
+0000003167 00000 n 
+0000006139 00000 n 
+0000006276 00000 n 
+0000008884 00000 n 
+0000009021 00000 n 
+0000012474 00000 n 
+0000012612 00000 n 
+0000015448 00000 n 
+0000015587 00000 n 
+0000016384 00000 n 
+0000016523 00000 n 
+0000016614 00000 n 
+trailer
+<< /Size 17 /Root 16 0 R >>
+startxref
+16665
+%%EOF

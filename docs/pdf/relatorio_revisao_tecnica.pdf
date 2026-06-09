@@ -1,0 +1,314 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3638 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Relatorio de Revisao Tecnica - RTOS Simulator) Tj
+/F2 14 Tf
+1 0 0 1 54 752 Tm
+(Objetivo) Tj
+/F1 10 Tf
+1 0 0 1 54 720 Tm
+(Revisar integralmente o projeto antes de novas mudancas estruturais, validando requisitos) Tj
+/F1 10 Tf
+1 0 0 1 54 706 Tm
+(obrigatorios, comportamento dos algoritmos, calculo de metricas, concorrencia, memoria,) Tj
+/F1 10 Tf
+1 0 0 1 54 692 Tm
+(organizacao e qualidade da demonstracao.) Tj
+/F2 14 Tf
+1 0 0 1 54 664 Tm
+(Problemas encontrados) Tj
+/F1 10 Tf
+1 0 0 1 54 632 Tm
+(- simulation.py continha um bloco residual de estatisticas fora de qualquer funcao, usando) Tj
+/F1 10 Tf
+1 0 0 1 54 618 Tm
+(variaveis inexistentes \(processos, arrival_time\). Esse trecho poderia quebrar a importacao) Tj
+/F1 10 Tf
+1 0 0 1 54 604 Tm
+(do modulo em um ambiente limpo.) Tj
+/F1 10 Tf
+1 0 0 1 54 590 Tm
+(- O cenario padrao ainda usava nomes genericos em ingles, menos aderentes ao contexto) Tj
+/F1 10 Tf
+1 0 0 1 54 576 Tm
+(hospitalar pedido para a apresentacao.) Tj
+/F1 10 Tf
+1 0 0 1 54 562 Tm
+(- A visualizacao textual em tempo real podia mostrar um processo ja finalizado como RUNNING) Tj
+/F1 10 Tf
+1 0 0 1 54 548 Tm
+(durante uma amostragem intermediaria.) Tj
+/F1 10 Tf
+1 0 0 1 54 534 Tm
+(- Os PDFs de documentacao estavam desatualizados em relacao ao novo cenario hospitalar.) Tj
+/F2 14 Tf
+1 0 0 1 54 506 Tm
+(Correcoes realizadas) Tj
+/F1 10 Tf
+1 0 0 1 54 474 Tm
+(- Removido o bloco residual invalido de simulation.py.) Tj
+/F1 10 Tf
+1 0 0 1 54 460 Tm
+(- Adicionado snapshot de estados ao log da simulacao: READY, RUNNING, BLOCKED e FINISHED.) Tj
+/F1 10 Tf
+1 0 0 1 54 446 Tm
+(- Ajustado o monitor visual para nao exibir o mesmo PID simultaneamente como RUNNING e) Tj
+/F1 10 Tf
+1 0 0 1 54 432 Tm
+(FINISHED.) Tj
+/F1 10 Tf
+1 0 0 1 54 418 Tm
+(- Atualizado o calculo de deadlines perdidas para considerar tambem processos nao) Tj
+/F1 10 Tf
+1 0 0 1 54 404 Tm
+(finalizados quando o tempo final ultrapassa o deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 390 Tm
+(- Atualizado o cenario padrao para processos hospitalares realistas:) Tj
+/F1 10 Tf
+1 0 0 1 54 376 Tm
+(  - Alarme Emergencia.) Tj
+/F1 10 Tf
+1 0 0 1 54 362 Tm
+(  - Ventilador Mecanico.) Tj
+/F1 10 Tf
+1 0 0 1 54 348 Tm
+(  - Monitor Cardiaco.) Tj
+/F1 10 Tf
+1 0 0 1 54 334 Tm
+(  - Controle Medicamentos.) Tj
+/F1 10 Tf
+1 0 0 1 54 320 Tm
+(  - Tomografia.) Tj
+/F1 10 Tf
+1 0 0 1 54 306 Tm
+(  - Prontuario Eletronico.) Tj
+/F1 10 Tf
+1 0 0 1 54 292 Tm
+(- Atualizados README, documento tecnico, slides e roteiro para refletir o cenario atual.) Tj
+/F2 14 Tf
+1 0 0 1 54 264 Tm
+(Requisitos obrigatorios validados) Tj
+/F1 10 Tf
+1 0 0 1 54 232 Tm
+(| Requisito | Status | Evidencia |) Tj
+/F1 10 Tf
+1 0 0 1 54 218 Tm
+(|---|---|---|) Tj
+/F1 10 Tf
+1 0 0 1 54 204 Tm
+(| Gerencia de processos | Atendido | Criacao, listagem, bloqueio, desbloqueio, prioridade e) Tj
+/F1 10 Tf
+1 0 0 1 54 190 Tm
+(finalizacao no ProcessManager e no menu. |) Tj
+/F1 10 Tf
+1 0 0 1 54 176 Tm
+(| Estados dos processos | Atendido | NEW, READY, RUNNING, BLOCKED, FINISHED em models.py. |) Tj
+/F1 10 Tf
+1 0 0 1 54 162 Tm
+(| Prioridades | Atendido | Campo priority, alteracao via menu e escalonador por prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 148 Tm
+(|) Tj
+/F1 10 Tf
+1 0 0 1 54 134 Tm
+(| Deadline e quantum | Atendido | Campos deadline e quantum em cada processo; quantum) Tj
+/F1 10 Tf
+1 0 0 1 54 120 Tm
+(aplicado na execucao. |) Tj
+/F1 10 Tf
+1 0 0 1 54 106 Tm
+(| Threads reais | Atendido | SimulationEngine, ProcessMonitor e demos com threading.Thread.) Tj
+/F1 10 Tf
+1 0 0 1 54 92 Tm
+(|) Tj
+/F1 10 Tf
+1 0 0 1 54 78 Tm
+(| Concorrencia | Atendido | Demos de corrida, produtor-consumidor, monitor e simulador) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3340 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(concorrentes. |) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(| Escalonamento | Atendido | FIFO, Round Robin, Prioridade, EDF e SJF. |) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(| Exclusao mutua e mutex | Atendido | threading.Lock no log, contador, buffer e recursos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 746 Tm
+(| Semaforos | Atendido | BoundedBuffer usa threading.Semaphore. |) Tj
+/F1 10 Tf
+1 0 0 1 54 732 Tm
+(| Sincronizacao | Atendido | Produtor-consumidor com buffer limitado. |) Tj
+/F1 10 Tf
+1 0 0 1 54 718 Tm
+(| Deadlock | Atendido | Simulacao de espera circular e prevencao por ordenacao global de) Tj
+/F1 10 Tf
+1 0 0 1 54 704 Tm
+(recursos. |) Tj
+/F1 10 Tf
+1 0 0 1 54 690 Tm
+(| Gerenciamento de memoria | Atendido | Page hit/fault, quadros e substituicao FIFO/LRU. |) Tj
+/F1 10 Tf
+1 0 0 1 54 676 Tm
+(| Interface de operacao | Atendido | Menu navegavel via terminal. |) Tj
+/F2 14 Tf
+1 0 0 1 54 648 Tm
+(Algoritmos de escalonamento) Tj
+/F1 10 Tf
+1 0 0 1 54 616 Tm
+(Todos os algoritmos foram executados com o mesmo conjunto de processos:) Tj
+/F1 10 Tf
+1 0 0 1 54 588 Tm
+(- FIFO: seleciona o processo com menor created_at e PID.) Tj
+/F1 10 Tf
+1 0 0 1 54 574 Tm
+(- Round Robin: usa fila rotativa e respeita quantum por processo.) Tj
+/F1 10 Tf
+1 0 0 1 54 560 Tm
+(- Prioridade: menor numero indica maior prioridade.) Tj
+/F1 10 Tf
+1 0 0 1 54 546 Tm
+(- EDF: seleciona menor deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 532 Tm
+(- SJF: seleciona menor tempo restante.) Tj
+/F1 10 Tf
+1 0 0 1 54 504 Tm
+(Foi validada a invariante para todos os processos concluidos:) Tj
+/F1 9 Tf
+1 0 0 1 54 476 Tm
+(turnaround = tempo de espera + tempo total de execucao) Tj
+/F2 14 Tf
+1 0 0 1 54 449 Tm
+(Metricas validadas) Tj
+/F1 10 Tf
+1 0 0 1 54 417 Tm
+(- Tempo de espera: incrementado para processos em READY enquanto outro processo executa.) Tj
+/F1 10 Tf
+1 0 0 1 54 403 Tm
+(- Tempo de resposta: registrado na primeira entrada em RUNNING.) Tj
+/F1 10 Tf
+1 0 0 1 54 389 Tm
+(- Turnaround: calculado como finish_time - created_at.) Tj
+/F1 10 Tf
+1 0 0 1 54 375 Tm
+(- Deadline: considerada cumprida quando finish_time <= deadline.) Tj
+/F1 10 Tf
+1 0 0 1 54 361 Tm
+(- Quantum: usado como quantidade maxima de ticks consumidos por execucao.) Tj
+/F2 14 Tf
+1 0 0 1 54 333 Tm
+(Melhorias implementadas) Tj
+/F1 10 Tf
+1 0 0 1 54 301 Tm
+(- Cenario hospitalar mais realista e apresentavel.) Tj
+/F1 10 Tf
+1 0 0 1 54 287 Tm
+(- Visualizacao mais clara de estados nos logs e no monitor visual.) Tj
+/F1 10 Tf
+1 0 0 1 54 273 Tm
+(- Documentacao alinhada com os processos atuais.) Tj
+/F1 10 Tf
+1 0 0 1 54 259 Tm
+(- Relatorio tecnico desta revisao.) Tj
+/F2 14 Tf
+1 0 0 1 54 231 Tm
+(Possiveis riscos restantes para a apresentacao) Tj
+/F1 10 Tf
+1 0 0 1 54 199 Tm
+(- A simulacao e didatica: ticks representam unidades abstratas de tempo, nao tempo real de) Tj
+/F1 10 Tf
+1 0 0 1 54 185 Tm
+(CPU.) Tj
+/F1 10 Tf
+1 0 0 1 54 171 Tm
+(- O deadlock e demonstrado com timeout para evitar travar a apresentacao; isso deve ser) Tj
+/F1 10 Tf
+1 0 0 1 54 157 Tm
+(explicado.) Tj
+/F1 10 Tf
+1 0 0 1 54 143 Tm
+(- matplotlib e necessario apenas para graficos opcionais. Sem ele, o relatorio textual em) Tj
+/F1 10 Tf
+1 0 0 1 54 129 Tm
+(PDF continua sendo gerado.) Tj
+/F2 14 Tf
+1 0 0 1 54 101 Tm
+(Recomendacoes) Tj
+/F1 10 Tf
+1 0 0 1 54 69 Tm
+(- Antes da aula, executar python run.py e testar as opcoes 9, 14, 15 e 16.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 343 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 54 788 Tm
+(- Durante a explicacao, mostrar a tabela comparativa dos algoritmos para justificar as) Tj
+/F1 10 Tf
+1 0 0 1 54 774 Tm
+(metricas.) Tj
+/F1 10 Tf
+1 0 0 1 54 760 Tm
+(- Explicar que prioridade e deadline podem levar a decisoes diferentes, especialmente no) Tj
+/F1 10 Tf
+1 0 0 1 54 746 Tm
+(caso da Tomografia.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000003850 00000 n 
+0000003986 00000 n 
+0000007378 00000 n 
+0000007514 00000 n 
+0000007908 00000 n 
+0000008044 00000 n 
+0000008113 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+8163
+%%EOF
