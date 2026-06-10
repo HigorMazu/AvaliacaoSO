@@ -34,13 +34,13 @@ class RTProcess:
 
     def __post_init__(self) -> None:
         if self.total_time <= 0:
-            raise ValueError("total_time must be greater than zero")
+            raise ValueError("tempo total deve ser maior que zero")
         if self.deadline <= 0:
-            raise ValueError("deadline must be greater than zero")
+            raise ValueError("deadline deve ser maior que zero")
         if self.quantum <= 0:
-            raise ValueError("quantum must be greater than zero")
+            raise ValueError("quantum deve ser maior que zero")
         if self.priority <= 0:
-            raise ValueError("priority must be greater than zero")
+            raise ValueError("prioridade deve ser maior que zero")
 
         self.remaining_time = self.total_time
         if not self.page_sequence:
@@ -88,4 +88,3 @@ class RTProcess:
     @property
     def missed_deadline(self) -> bool:
         return self.finish_time is not None and self.finish_time > self.deadline
-

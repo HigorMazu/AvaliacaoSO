@@ -46,7 +46,7 @@ class SharedCounter:
 class BoundedBuffer:
     def __init__(self, capacity: int, log: SharedLog) -> None:
         if capacity <= 0:
-            raise ValueError("capacity must be greater than zero")
+            raise ValueError("capacidade deve ser maior que zero")
         self._items: deque[str] = deque()
         self._mutex = threading.Lock()
         self._empty = threading.Semaphore(capacity)
@@ -129,4 +129,3 @@ class ResourceManager:
         if ok:
             self._locks[second].release()
         self._locks[first].release()
-

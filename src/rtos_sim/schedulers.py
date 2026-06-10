@@ -60,7 +60,7 @@ class RoundRobinScheduler(Scheduler):
 
 
 class PriorityScheduler(Scheduler):
-    label = "Priority"
+    label = "Prioridade"
 
     def choose(self, ready: list[RTProcess], current_tick: int) -> RTProcess | None:
         if not ready:
@@ -98,9 +98,8 @@ def make_scheduler(name: str) -> Scheduler:
         return EDFScheduler()
     if normalized in {"sjf", "5"}:
         return SJFScheduler()
-    raise ValueError(f"Unknown scheduler: {name}")
+    raise ValueError(f"Escalonador desconhecido: {name}")
 
 
 def scheduler_options() -> str:
-    return "1-FIFO, 2-Round Robin, 3-Priority, 4-EDF, 5-SJF"
-
+    return "1-FIFO, 2-Round Robin, 3-Prioridade, 4-EDF, 5-SJF"

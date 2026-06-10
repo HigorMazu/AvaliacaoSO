@@ -50,9 +50,9 @@ Cenario padrao:
 - Tomografia.
 - Prontuario Eletronico.
 
-Estados:
+Estados exibidos:
 
-- NEW, READY, RUNNING, BLOCKED, FINISHED.
+- NOVO, PRONTO, EXECUTANDO, BLOQUEADO, FINALIZADO.
 
 ---
 
@@ -175,20 +175,21 @@ Comparacao automatica:
 
 # Slide 12 - Relatorio e graficos
 
-- Opcao 15 gera relatorio PDF.
-- O relatorio inclui cenario, algoritmos, tabelas, metricas e conclusao automatica.
-- Com matplotlib instalado, gera graficos comparativos.
-- Graficos: espera, resposta, turnaround, throughput e deadlines.
+- Opcao 15 gera relatorio PDF da sessao atual.
+- O relatorio usa somente os processos criados/listados no gerenciador.
+- O relatorio inclui tabela final, metricas e conclusao automatica.
+- O relatorio inclui graficos da sessao atual.
+- Graficos: espera, resposta, turnaround, cumprimento de deadlines e resumo da sessao.
 
 ---
 
 # Slide 13 - Monitor visual
 
 - Opcao 16 mostra snapshots em tempo real.
-- READY.
-- RUNNING.
-- BLOCKED.
-- FINISHED.
+- PRONTO.
+- EXECUTANDO.
+- BLOQUEADO.
+- FINALIZADO.
 - Fila estimada do escalonador.
 - Uso de memoria.
 - Recursos compartilhados.

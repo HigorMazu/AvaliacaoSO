@@ -116,7 +116,7 @@ endobj
 << /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
 endobj
 5 0 obj
-<< /Length 1772 >>
+<< /Length 1790 >>
 stream
 BT
 /F1 10 Tf
@@ -130,10 +130,10 @@ BT
 (- Prontuario Eletronico.) Tj
 /F1 10 Tf
 1 0 0 1 54 732 Tm
-(Estados:) Tj
+(Estados exibidos:) Tj
 /F1 10 Tf
 1 0 0 1 54 704 Tm
-(- NEW, READY, RUNNING, BLOCKED, FINISHED.) Tj
+(- NOVO, PRONTO, EXECUTANDO, BLOQUEADO, FINALIZADO.) Tj
 /F2 18 Tf
 1 0 0 1 54 648 Tm
 (Slide 5 - Escalonamento) Tj
@@ -316,7 +316,7 @@ endobj
 << /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
 endobj
 9 0 obj
-<< /Length 1939 >>
+<< /Length 2013 >>
 stream
 BT
 /F1 10 Tf
@@ -375,46 +375,46 @@ BT
 (Slide 12 - Relatorio e graficos) Tj
 /F1 10 Tf
 1 0 0 1 54 366 Tm
-(- Opcao 15 gera relatorio PDF.) Tj
+(- Opcao 15 gera relatorio PDF da sessao atual.) Tj
 /F1 10 Tf
 1 0 0 1 54 352 Tm
-(- O relatorio inclui cenario, algoritmos, tabelas, metricas e conclusao automatica.) Tj
+(- O relatorio usa somente os processos criados/listados no gerenciador.) Tj
 /F1 10 Tf
 1 0 0 1 54 338 Tm
-(- Com matplotlib instalado, gera graficos comparativos.) Tj
+(- O relatorio inclui tabela final, metricas e conclusao automatica.) Tj
 /F1 10 Tf
 1 0 0 1 54 324 Tm
-(- Graficos: espera, resposta, turnaround, throughput e deadlines.) Tj
+(- O relatorio inclui graficos da sessao atual.) Tj
+/F1 10 Tf
+1 0 0 1 54 310 Tm
+(- Graficos: espera, resposta, turnaround, cumprimento de deadlines e resumo da sessao.) Tj
 /F2 18 Tf
-1 0 0 1 54 268 Tm
+1 0 0 1 54 254 Tm
 (Slide 13 - Monitor visual) Tj
 /F1 10 Tf
-1 0 0 1 54 232 Tm
+1 0 0 1 54 218 Tm
 (- Opcao 16 mostra snapshots em tempo real.) Tj
 /F1 10 Tf
-1 0 0 1 54 218 Tm
-(- READY.) Tj
-/F1 10 Tf
 1 0 0 1 54 204 Tm
-(- RUNNING.) Tj
+(- PRONTO.) Tj
 /F1 10 Tf
 1 0 0 1 54 190 Tm
-(- BLOCKED.) Tj
+(- EXECUTANDO.) Tj
 /F1 10 Tf
 1 0 0 1 54 176 Tm
-(- FINISHED.) Tj
+(- BLOQUEADO.) Tj
 /F1 10 Tf
 1 0 0 1 54 162 Tm
-(- Fila estimada do escalonador.) Tj
+(- FINALIZADO.) Tj
 /F1 10 Tf
 1 0 0 1 54 148 Tm
-(- Uso de memoria.) Tj
+(- Fila estimada do escalonador.) Tj
 /F1 10 Tf
 1 0 0 1 54 134 Tm
+(- Uso de memoria.) Tj
+/F1 10 Tf
+1 0 0 1 54 120 Tm
 (- Recursos compartilhados.) Tj
-/F2 18 Tf
-1 0 0 1 54 78 Tm
-(Slide 14 - Analise) Tj
 ET
 endstream
 endobj
@@ -422,38 +422,41 @@ endobj
 << /Type /Page /Parent 13 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
 endobj
 11 0 obj
-<< /Length 925 >>
+<< /Length 977 >>
 stream
 BT
+/F2 18 Tf
+1 0 0 1 54 788 Tm
+(Slide 14 - Analise) Tj
 /F1 10 Tf
-1 0 0 1 54 774 Tm
+1 0 0 1 54 752 Tm
 (- EDF e o mais alinhado a tempo real por considerar deadlines.) Tj
 /F1 10 Tf
-1 0 0 1 54 760 Tm
+1 0 0 1 54 738 Tm
 (- Round Robin melhora distribuicao de CPU.) Tj
 /F1 10 Tf
-1 0 0 1 54 746 Tm
+1 0 0 1 54 724 Tm
 (- Prioridade ajuda tarefas criticas, mas pode causar starvation.) Tj
 /F1 10 Tf
-1 0 0 1 54 732 Tm
+1 0 0 1 54 710 Tm
 (- FIFO e simples, porem pouco flexivel.) Tj
 /F1 10 Tf
-1 0 0 1 54 718 Tm
+1 0 0 1 54 696 Tm
 (- LRU tende a aproveitar melhor localidade de referencia na memoria.) Tj
 /F2 18 Tf
-1 0 0 1 54 662 Tm
+1 0 0 1 54 640 Tm
 (Slide 15 - Conclusao) Tj
 /F1 10 Tf
-1 0 0 1 54 626 Tm
+1 0 0 1 54 604 Tm
 (- O sistema implementa os conceitos principais da disciplina.) Tj
 /F1 10 Tf
-1 0 0 1 54 612 Tm
+1 0 0 1 54 590 Tm
 (- A arquitetura foi modularizada por responsabilidade.) Tj
 /F1 10 Tf
-1 0 0 1 54 598 Tm
+1 0 0 1 54 576 Tm
 (- As demos tornam visiveis concorrencia, deadlock, memoria, escalonamento e desempenho.) Tj
 /F1 10 Tf
-1 0 0 1 54 584 Tm
+1 0 0 1 54 562 Tm
 (- O nucleo usa biblioteca padrao; matplotlib e usado apenas nos graficos opcionais.) Tj
 ET
 endstream
@@ -475,17 +478,17 @@ xref
 0000000160 00000 n 
 0000002455 00000 n 
 0000002592 00000 n 
-0000004416 00000 n 
-0000004553 00000 n 
-0000006464 00000 n 
-0000006601 00000 n 
-0000008592 00000 n 
-0000008730 00000 n 
-0000009707 00000 n 
-0000009846 00000 n 
-0000009930 00000 n 
+0000004434 00000 n 
+0000004571 00000 n 
+0000006482 00000 n 
+0000006619 00000 n 
+0000008684 00000 n 
+0000008822 00000 n 
+0000009851 00000 n 
+0000009990 00000 n 
+0000010074 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-9981
+10125
 %%EOF

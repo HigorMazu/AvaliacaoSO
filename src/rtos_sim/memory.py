@@ -37,7 +37,7 @@ class MemoryManager:
         algorithm: ReplacementAlgorithm = ReplacementAlgorithm.LRU,
     ) -> None:
         if frame_count <= 0:
-            raise ValueError("frame_count must be greater than zero")
+            raise ValueError("quantidade de quadros deve ser maior que zero")
         self.frame_count = frame_count
         self.algorithm = algorithm
         self._frames: dict[str, PageFrame] = {}
@@ -100,4 +100,3 @@ class MemoryManager:
     @staticmethod
     def _key(pid: int, page: int) -> str:
         return f"P{pid}:{page}"
-

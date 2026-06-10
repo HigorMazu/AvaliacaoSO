@@ -92,7 +92,7 @@ class ProcessManager:
 
     def change_priority(self, pid: int, new_priority: int) -> bool:
         if new_priority <= 0:
-            raise ValueError("priority must be greater than zero")
+            raise ValueError("prioridade deve ser maior que zero")
         with self._lock:
             process = self._processes.get(pid)
             if process is None or process.state == ProcessState.FINISHED:
@@ -112,4 +112,3 @@ class ProcessManager:
                 process.state in {ProcessState.READY, ProcessState.RUNNING}
                 for process in self._processes.values()
             )
-

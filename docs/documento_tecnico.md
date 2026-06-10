@@ -39,13 +39,15 @@ Cada processo possui:
 - Tempo de resposta.
 - Sequencia de paginas de memoria.
 
-Estados implementados:
+Estados exibidos ao usuario:
 
-- `NEW`.
-- `READY`.
-- `RUNNING`.
-- `BLOCKED`.
-- `FINISHED`.
+- `NOVO`.
+- `PRONTO`.
+- `EXECUTANDO`.
+- `BLOQUEADO`.
+- `FINALIZADO`.
+
+Internamente, o codigo mantem os enums tecnicos `NEW`, `READY`, `RUNNING`, `BLOCKED` e `FINISHED`.
 
 O menu permite criar, listar, bloquear, desbloquear, alterar prioridade e finalizar processos.
 
@@ -83,7 +85,7 @@ Foram implementados cinco escalonadores:
 O simulador exibe:
 
 - Fila/ordem de execucao.
-- Estados `READY`, `RUNNING`, `BLOCKED` e `FINISHED`.
+- Estados `PRONTO`, `EXECUTANDO`, `BLOQUEADO` e `FINALIZADO`.
 - Tempo de espera.
 - Tempo de resposta.
 - Processos concluidos.
@@ -143,7 +145,9 @@ O modulo `reporting.py` executa o mesmo conjunto de processos nos escalonadores 
 
 ### Graficos e relatorio
 
-A opcao `15` do menu gera um relatorio em PDF em `reports/rtos_scheduler_report.pdf`. Quando `matplotlib` esta instalado, tambem sao gerados graficos de:
+A comparacao automatica dos escalonadores usa o cenario hospitalar padrao para fins demonstrativos. Ja a opcao `15` do menu gera um relatorio em PDF em `reports/rtos_session_report.pdf` usando exclusivamente os processos da sessao atual da aplicacao. Ela nao cria novos processos e nao usa cenarios pre-definidos para alimentar o PDF.
+
+Quando `matplotlib` esta instalado, a rotina de comparacao tambem consegue gerar graficos de:
 
 - Tempo medio de espera.
 - Tempo medio de resposta.
@@ -153,7 +157,7 @@ A opcao `15` do menu gera um relatorio em PDF em `reports/rtos_scheduler_report.
 
 ### Monitoramento visual
 
-A opcao `16` exibe snapshots em tempo real da simulacao, incluindo processos `READY`, `RUNNING`, `BLOCKED`, `FINISHED`, fila estimada do escalonador, uso de memoria e recursos compartilhados.
+A opcao `16` exibe snapshots em tempo real da simulacao, incluindo processos `PRONTO`, `EXECUTANDO`, `BLOQUEADO`, `FINALIZADO`, fila estimada do escalonador, uso de memoria e recursos compartilhados.
 
 ## 4. Algoritmos utilizados
 
@@ -173,9 +177,9 @@ O projeto implementa diretamente os seguintes algoritmos e mecanismos:
 
 ## 5. Explicação técnica
 
-O ciclo de simulacao e executado por `SimulationEngine`, que roda em uma thread real. A cada tick, o motor consulta o `ProcessManager`, recebe a lista de processos em `READY`, chama o escalonador selecionado e move o processo escolhido para `RUNNING`.
+O ciclo de simulacao e executado por `SimulationEngine`, que roda em uma thread real. A cada tick, o motor consulta o `ProcessManager`, recebe a lista de processos prontos, chama o escalonador selecionado e move o processo escolhido para execucao.
 
-Durante a execucao, o processo consome CPU de acordo com seu quantum, solicita uma pagina ao `MemoryManager` e registra eventos em um log protegido por mutex. Se o tempo restante chega a zero, o processo passa para `FINISHED`; caso contrario, retorna para `READY`.
+Durante a execucao, o processo consome CPU de acordo com seu quantum, solicita uma pagina ao `MemoryManager` e registra eventos em um log protegido por mutex. Se o tempo restante chega a zero, o processo passa para finalizado; caso contrario, retorna para pronto.
 
 O `ProcessMonitor` roda em background e registra periodicamente a quantidade de processos por estado e os quadros de memoria carregados. As demonstracoes de concorrencia usam threads reais para mostrar corrida, exclusao mutua, semaforos e disputa por recursos.
 

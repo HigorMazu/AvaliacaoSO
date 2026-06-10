@@ -13,7 +13,7 @@ from .demo import (
     seed_processes,
 )
 from .process_manager import ProcessManager
-from .reporting import generate_report_bundle
+from .reporting import generate_session_report
 from .schedulers import scheduler_options
 
 
@@ -23,34 +23,34 @@ class ConsoleApp:
 
     def run(self) -> None:
         print("RTOS Simulator - Central Hospitalar em Tempo Real")
-        print("Use 'demo' from the menu for a complete guided execution.")
+        print("Use a opcao 14 para uma demonstracao completa guiada.")
         while True:
             self._print_menu()
-            option = input("Option: ").strip().lower()
+            option = input("Opcao: ").strip().lower()
             if option in {"0", "exit", "sair"}:
-                print("Closing simulator.")
+                print("Encerrando simulador.")
                 return
             self._handle(option)
 
     def _print_menu(self) -> None:
         print("\nMenu")
-        print("1 - Create process")
-        print("2 - List processes")
-        print("3 - Block process")
-        print("4 - Unblock process")
-        print("5 - Change priority")
-        print("6 - Terminate process")
-        print("7 - Seed hospital scenario")
-        print("8 - Run scheduler demo")
-        print("9 - Compare schedulers")
-        print("10 - Race condition / mutex demo")
-        print("11 - Producer-consumer / semaphore demo")
-        print("12 - Deadlock demo")
-        print("13 - Memory FIFO/LRU demo")
-        print("14 - Complete automatic demo")
-        print("15 - Generate PDF report and charts")
-        print("16 - Real-time visual monitor demo")
-        print("0 - Exit")
+        print("1 - Criar processo")
+        print("2 - Listar processos")
+        print("3 - Bloquear processo")
+        print("4 - Desbloquear processo")
+        print("5 - Alterar prioridade")
+        print("6 - Finalizar processo")
+        print("7 - Carregar cenario hospitalar")
+        print("8 - Executar escalonador")
+        print("9 - Comparacao de escalonadores")
+        print("10 - Demonstracao de corrida / Mutex")
+        print("11 - Produtor-consumidor / Semaphore")
+        print("12 - Demonstracao de Deadlock")
+        print("13 - Demonstracao de memoria FIFO/LRU")
+        print("14 - Demonstracao automatica completa")
+        print("15 - Gerar relatorio PDF da sessao atual")
+        print("16 - Monitor visual em tempo real")
+        print("0 - Sair")
 
     def _handle(self, option: str) -> None:
         try:
@@ -68,12 +68,12 @@ class ConsoleApp:
                 self._terminate_process()
             elif option == "7":
                 seed_processes(self.manager)
-                print("Default hospital processes created.")
+                print("Cenario hospitalar padrao carregado.")
             elif option == "8":
-                algorithm = input(f"Scheduler ({scheduler_options()}): ")
+                algorithm = input(f"Escalonador ({scheduler_options()}): ")
                 if not self.manager.list_processes():
                     seed_processes(self.manager)
-                    print("No manual processes found; default scenario was created.")
+                    print("Nenhum processo manual encontrado; cenario padrao carregado.")
                 print(run_scheduler_on_manager(self.manager, algorithm or "rr"))
             elif option == "9":
                 print(compare_schedulers())
@@ -86,50 +86,56 @@ class ConsoleApp:
             elif option == "13":
                 print(run_memory_demo())
             elif option in {"14", "demo"}:
-                print(run_full_demo())
+                self.manager = ProcessManager()
+                print(run_full_demo(self.manager))
+                print("")
+                print("Processos da demonstracao automatica carregados na sessao atual para a opcao 15.")
             elif option == "15":
-                print(generate_report_bundle())
+                print(generate_session_report(self.manager))
             elif option == "16":
-                algorithm = input(f"Scheduler ({scheduler_options()}): ")
+                algorithm = input(f"Escalonador ({scheduler_options()}): ")
                 print(run_visual_monitor_demo(algorithm or "rr"))
             else:
-                print("Unknown option.")
+                print("Opcao desconhecida.")
         except Exception as exc:
-            print(f"Error: {exc}")
+            print(f"Erro: {exc}")
 
     def _create_process(self) -> None:
-        name = input("Name: ").strip() or "manual task"
-        priority = self._read_int("Priority (1 is highest): ", default=3)
-        total_time = self._read_int("Execution time in ticks: ", default=4)
+        name = input("Nome: ").strip() or "tarefa manual"
+        priority = self._read_int("Prioridade (1 e a maior): ", default=3)
+        total_time = self._read_int("Tempo de execucao em ticks: ", default=4)
         deadline = self._read_int("Deadline tick: ", default=10)
-        quantum = self._read_int("Quantum: ", default=1)
+        quantum = self._read_int(
+            "Quantum (fatia de tempo usada pelo Round Robin. Valor sugerido: 2 ou 3): ",
+            default=1,
+        )
         process = self.manager.create_process(name, priority, total_time, deadline, quantum)
-        print(f"Created PID {process.pid}.")
+        print(f"Processo criado com PID {process.pid}.")
 
     def _list_processes(self) -> None:
         processes = self.manager.list_processes()
         if not processes:
-            print("No processes.")
+            print("Nenhum processo cadastrado.")
             return
         print("\n".join(format_process_table(processes)))
 
     def _block_process(self) -> None:
         pid = self._read_int("PID: ")
-        reason = input("Reason: ").strip() or "manual block"
-        print("Blocked." if self.manager.block_process(pid, reason) else "PID not found.")
+        reason = input("Motivo: ").strip() or "bloqueio manual"
+        print("Processo bloqueado." if self.manager.block_process(pid, reason) else "PID nao encontrado.")
 
     def _unblock_process(self) -> None:
         pid = self._read_int("PID: ")
-        print("Unblocked." if self.manager.unblock_process(pid) else "PID not blocked/found.")
+        print("Processo desbloqueado." if self.manager.unblock_process(pid) else "PID nao bloqueado/encontrado.")
 
     def _change_priority(self) -> None:
         pid = self._read_int("PID: ")
-        priority = self._read_int("New priority: ")
-        print("Priority changed." if self.manager.change_priority(pid, priority) else "PID not found.")
+        priority = self._read_int("Nova prioridade: ")
+        print("Prioridade alterada." if self.manager.change_priority(pid, priority) else "PID nao encontrado.")
 
     def _terminate_process(self) -> None:
         pid = self._read_int("PID: ")
-        print("Terminated." if self.manager.terminate_process(pid) else "PID not found.")
+        print("Processo finalizado." if self.manager.terminate_process(pid) else "PID nao encontrado.")
 
     @staticmethod
     def _read_int(prompt: str, default: int | None = None) -> int:

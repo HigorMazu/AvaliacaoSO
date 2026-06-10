@@ -48,16 +48,16 @@ def run_scheduler_on_manager(
 ) -> str:
     result = run_scheduler_collect_on_manager(manager, algorithm, max_ticks)
     if result is None:
-        return "There are no unfinished processes to schedule."
+        return "Nao ha processos pendentes para escalonar."
 
-    lines = [f"Scheduler demo: {result.algorithm}", ""]
+    lines = [f"Demonstracao do escalonador: {result.algorithm}", ""]
     lines.extend(format_process_table(result.processes))
     lines.append("")
     lines.extend(format_metrics(result.metrics))
     lines.append("")
-    lines.append(f"Memory stats: {result.memory_stats}")
+    lines.append(f"Estatisticas de memoria: {result.memory_stats}")
     lines.append("")
-    lines.append("Last events:")
+    lines.append("Ultimos eventos:")
     lines.extend(f"- {item}" for item in result.events[-14:])
     return "\n".join(lines)
 
@@ -67,7 +67,7 @@ def run_scheduling_collect(algorithm: str = "rr", max_ticks: int = 40) -> Schedu
     seed_processes(manager)
     result = run_scheduler_collect_on_manager(manager, algorithm, max_ticks)
     if result is None:
-        raise RuntimeError("default scenario did not create processes")
+        raise RuntimeError("o cenario padrao nao criou processos")
     return result
 
 
@@ -141,11 +141,11 @@ def run_race_condition_demo(workers: int = 6, repetitions: int = 120) -> str:
 
     return "\n".join(
         [
-            "Race condition and mutex demo",
-            f"Expected value: {expected}",
-            f"Unsafe counter without mutex: {unsafe_counter.value}",
-            f"Safe counter with mutex: {safe_counter.value}",
-            "The unsafe version loses increments because read/write is a critical region.",
+            "Demonstracao de condicao de corrida e Mutex",
+            f"Valor esperado: {expected}",
+            f"Contador sem Mutex: {unsafe_counter.value}",
+            f"Contador com Mutex: {safe_counter.value}",
+            "A versao sem Mutex perde incrementos porque leitura/escrita formam uma regiao critica.",
         ]
     )
 
@@ -175,7 +175,7 @@ def run_producer_consumer_demo() -> str:
     for thread in threads:
         thread.join()
 
-    return "\n".join(["Producer-consumer demo with semaphores", *log.records()])
+    return "\n".join(["Demonstracao produtor-consumidor com Semaphore", *log.records()])
 
 
 def run_deadlock_demo() -> str:
@@ -199,31 +199,31 @@ def run_deadlock_demo() -> str:
     manager.acquire_in_order("safe-process-1", ["ventilator", "bed"])
     manager.acquire_in_order("safe-process-2", ["bed", "ventilator"])
 
-    lines = ["Deadlock simulation and prevention"]
+    lines = ["Simulacao e prevencao de Deadlock"]
     for attempt in attempts:
         lines.append(
             f"{attempt.worker} -> {attempt.resource}: acquired={attempt.acquired} ({attempt.detail})"
         )
     lines.append("")
-    lines.append("Prevention log with ordered locking:")
+    lines.append("Log de prevencao com bloqueio ordenado:")
     lines.extend(log.records())
     return "\n".join(lines)
 
 
 def run_memory_demo() -> str:
     sequence = [1, 2, 3, 1, 4, 5, 1, 2, 6, 1, 2, 3]
-    reports = ["Memory paging demo (FIFO x LRU)", f"Page sequence: {sequence}", ""]
+    reports = ["Demonstracao de paginacao de memoria (FIFO x LRU)", f"Sequencia de paginas: {sequence}", ""]
     for algorithm in [ReplacementAlgorithm.FIFO, ReplacementAlgorithm.LRU]:
         memory = MemoryManager(frame_count=3, algorithm=algorithm)
-        reports.append(f"Algorithm: {algorithm.value.upper()}")
+        reports.append(f"Algoritmo: {algorithm.value.upper()}")
         for tick, page in enumerate(sequence):
             event = memory.request_page(pid=1, page=page, tick=tick)
             status = "HIT" if event.hit else "FAULT"
-            victim = f", victim={event.victim}" if event.victim else ""
+            victim = f", vitima={event.victim}" if event.victim else ""
             reports.append(
-                f"t={tick:02d} page={page} {status}{victim} frames={event.frames}"
+                f"t={tick:02d} pagina={page} {status}{victim} quadros={event.frames}"
             )
-        reports.append(f"Stats: {memory.stats()}")
+        reports.append(f"Estatisticas: {memory.stats()}")
         reports.append("")
     return "\n".join(reports)
 
@@ -243,7 +243,7 @@ def run_visual_monitor_demo(algorithm: str = "rr", snapshots: int = 10) -> str:
         tick_delay=0.05,
     )
 
-    lines = [f"Real-time visual monitor demo: {scheduler.label}", ""]
+    lines = [f"Monitor visual em tempo real: {scheduler.label}", ""]
     engine.start()
     for _ in range(snapshots):
         processes = manager.list_processes()
@@ -262,7 +262,7 @@ def run_visual_monitor_demo(algorithm: str = "rr", snapshots: int = 10) -> str:
             running = [engine.current_process_pid]
         blocked = [process.pid for process in processes if process.state == ProcessState.BLOCKED]
         finished = [process.pid for process in processes if process.state == ProcessState.FINISHED]
-        if scheduler.label == "Priority":
+        if scheduler.label == "Prioridade":
             queue = [process.pid for process in sorted(manager.ready_processes(), key=lambda item: (item.priority, item.created_at, item.pid))]
         elif scheduler.label == "EDF":
             queue = [process.pid for process in sorted(manager.ready_processes(), key=lambda item: (item.deadline, item.created_at, item.pid))]
@@ -273,27 +273,32 @@ def run_visual_monitor_demo(algorithm: str = "rr", snapshots: int = 10) -> str:
 
         lines.append(
             f"t={engine.current_tick:02d} "
-            f"READY={ready} RUNNING={running} BLOCKED={blocked} FINISHED={finished}"
+            f"PRONTO={ready} EXECUTANDO={running} BLOQUEADO={blocked} FINALIZADO={finished}"
         )
-        lines.append(f"  scheduler queue={queue}")
-        lines.append(f"  memory frames={memory.frame_names()}")
-        lines.append("  shared resources=log mutex active; buffer/semaphore and resource locks in demos 11/12")
+        lines.append(f"  fila do escalonador={queue}")
+        lines.append(f"  quadros de memoria={memory.frame_names()}")
+        lines.append("  recursos compartilhados=log protegido por Mutex; buffer/Semaphore e locks nas opcoes 11/12")
         time.sleep(0.06)
         if not engine.is_alive():
             break
 
     engine.join()
     lines.append("")
-    lines.append("Final process table:")
+    lines.append("Tabela final de processos:")
     lines.extend(format_process_table(manager.list_processes()))
     return "\n".join(lines)
 
 
-def run_full_demo() -> str:
+def run_full_demo(session_manager: ProcessManager | None = None) -> str:
+    scheduling_output = run_scheduling_demo("rr")
+    if session_manager is not None:
+        seed_processes(session_manager)
+        scheduling_output = run_scheduler_on_manager(session_manager, "rr")
+
     parts = [
-        "RTOS Simulator - complete automatic demo",
+        "RTOS Simulator - demonstracao automatica completa",
         "=" * 72,
-        run_scheduling_demo("rr"),
+        scheduling_output,
         "=" * 72,
         run_scheduling_demo("edf"),
         "=" * 72,
@@ -312,8 +317,8 @@ def run_full_demo() -> str:
 
 def format_process_table(processes) -> list[str]:
     lines = [
-        "PID | Name                  | Prio | State    | Rem | Wait | Resp | Deadline | Finish",
-        "----+-----------------------+------+----------+-----+------+------+----------+-------",
+        "PID | Nome                  | Prio | Estado     | Rem | Espera | Resp | Deadline | Fim",
+        "----+-----------------------+------+------------+-----+--------+------+----------+-------",
     ]
     for process in processes:
         response = "-" if process.response_time is None else str(process.response_time)
@@ -322,7 +327,7 @@ def format_process_table(processes) -> list[str]:
             f"{process.pid:>3} | "
             f"{process.name[:21]:<21} | "
             f"{process.priority:>4} | "
-            f"{process.state.value:<8} | "
+            f"{_state_label(process.state.value):<10} | "
             f"{process.remaining_time:>3} | "
             f"{process.waiting_time:>4} | "
             f"{response:>4} | "
@@ -330,3 +335,13 @@ def format_process_table(processes) -> list[str]:
             f"{finish:>6}"
         )
     return lines
+
+
+def _state_label(state: str) -> str:
+    return {
+        "NEW": "NOVO",
+        "READY": "PRONTO",
+        "RUNNING": "EXECUTANDO",
+        "BLOCKED": "BLOQUEADO",
+        "FINISHED": "FINALIZADO",
+    }.get(state, state)

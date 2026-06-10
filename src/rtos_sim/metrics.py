@@ -77,20 +77,20 @@ def calculate_metrics(
 
 def format_metrics(metrics: SchedulingMetrics) -> list[str]:
     return [
-        "Advanced statistics:",
-        f"- Average waiting time: {metrics.average_waiting_time:.2f}",
-        f"- Average response time: {metrics.average_response_time:.2f}",
-        f"- Average turnaround time: {metrics.average_turnaround_time:.2f}",
-        f"- Throughput: {metrics.throughput:.2f} process/tick",
-        f"- Completed processes: {metrics.completed_processes}/{metrics.total_processes}",
-        f"- Deadlines met: {metrics.deadlines_met}",
-        f"- Deadlines missed: {metrics.deadlines_missed}",
+        "Estatisticas avancadas:",
+        f"- Tempo medio de espera: {metrics.average_waiting_time:.2f}",
+        f"- Tempo medio de resposta: {metrics.average_response_time:.2f}",
+        f"- Tempo medio de turnaround: {metrics.average_turnaround_time:.2f}",
+        f"- Throughput: {metrics.throughput:.2f} processos/tick",
+        f"- Processos finalizados: {metrics.completed_processes}/{metrics.total_processes}",
+        f"- Deadlines cumpridas: {metrics.deadlines_met}",
+        f"- Deadlines perdidas: {metrics.deadlines_missed}",
     ]
 
 
 def format_comparison_table(results: list[SchedulingResult]) -> list[str]:
     lines = [
-        "Algorithm    | Avg Wait | Avg Resp | Avg Turn | Throughput | Done | Met | Missed",
+        "Algoritmo    | Espera   | Resposta | Turnarnd | Throughput | Fim  | OK  | Perda ",
         "-------------+----------+----------+----------+------------+------+-----+-------",
     ]
     for result in results:
@@ -110,18 +110,18 @@ def format_comparison_table(results: list[SchedulingResult]) -> list[str]:
 
 def automatic_conclusion(results: list[SchedulingResult]) -> str:
     if not results:
-        return "No scheduling results were available for analysis."
+        return "Nenhum resultado de escalonamento disponivel para analise."
 
     best_deadline = max(results, key=lambda item: (item.metrics.deadlines_met, item.metrics.throughput))
     best_wait = min(results, key=lambda item: item.metrics.average_waiting_time)
     best_response = min(results, key=lambda item: item.metrics.average_response_time)
 
     return (
-        f"{best_deadline.metrics.algorithm} had the best deadline result "
-        f"({best_deadline.metrics.deadlines_met} met). "
-        f"{best_wait.metrics.algorithm} had the lowest average waiting time "
+        f"{best_deadline.metrics.algorithm} teve o melhor resultado de deadlines "
+        f"({best_deadline.metrics.deadlines_met} cumpridas). "
+        f"{best_wait.metrics.algorithm} teve o menor tempo medio de espera "
         f"({best_wait.metrics.average_waiting_time:.2f}). "
-        f"{best_response.metrics.algorithm} had the lowest average response time "
+        f"{best_response.metrics.algorithm} teve o menor tempo medio de resposta "
         f"({best_response.metrics.average_response_time:.2f})."
     )
 

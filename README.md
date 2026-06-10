@@ -36,7 +36,7 @@ python -m src.rtos_sim
 Para uma apresentacao rapida, entre no menu e escolha:
 
 ```text
-14 - Complete automatic demo
+14 - Demonstracao automatica completa
 ```
 
 Se o comando `python` nao existir no computador, instale Python 3.10+ ou use o comando equivalente configurado na maquina, como `py run.py` em algumas instalacoes do Windows.
@@ -56,7 +56,7 @@ Sem `matplotlib`, o simulador principal continua funcionando. Apenas os graficos
 9. Executar simulacao de deadlock e prevencao por ordenacao de locks.
 10. Executar gerencia de memoria com FIFO e LRU.
 11. Mostrar a comparacao automatica dos cinco escalonadores.
-12. Mostrar o monitor visual textual com READY, RUNNING, BLOCKED e FINISHED.
+12. Mostrar o monitor visual textual com PRONTO, EXECUTANDO, BLOQUEADO e FINALIZADO.
 
 ## Cenario hospitalar padrao
 
@@ -100,7 +100,7 @@ docs/
 ## Funcionalidades implementadas
 
 - Criacao, finalizacao, bloqueio, desbloqueio e mudanca de prioridade de processos.
-- Estados: NEW, READY, RUNNING, BLOCKED e FINISHED.
+- Estados exibidos: NOVO, PRONTO, EXECUTANDO, BLOQUEADO e FINALIZADO.
 - Processos com PID, prioridade, tempo de execucao, deadline, quantum e paginas de memoria.
 - Threads reais com `threading.Thread` para motor de simulacao, monitoramento e demos concorrentes.
 - Escalonadores FIFO, Round Robin, Prioridade, EDF e SJF.
@@ -112,15 +112,15 @@ docs/
 - Interface de terminal com menus navegaveis.
 - Estatisticas avancadas: medias de espera, resposta, turnaround, throughput e deadlines.
 - Comparacao automatica entre FIFO, Round Robin, Prioridade, EDF e SJF.
-- Relatorio PDF com metricas e conclusao automatica.
-- Graficos opcionais com `matplotlib`.
+- Relatorio PDF da sessao atual com metricas, graficos, valores e conclusao automatica.
+- Graficos opcionais da comparacao automatica com `matplotlib`.
 - Monitor visual textual em tempo real.
 
 ## Opcoes principais do menu
 
 - `9`: compara automaticamente todos os escalonadores.
 - `14`: executa a demonstracao completa.
-- `15`: gera relatorio PDF e graficos em `reports/`.
+- `15`: gera relatorio PDF da sessao atual em `reports/`, usando somente os processos criados/listados no gerenciador.
 - `16`: executa o monitor visual em tempo real.
 
 ## Entrega
