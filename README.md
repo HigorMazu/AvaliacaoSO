@@ -1,6 +1,6 @@
 # RTOS Simulator - Central Hospitalar em Tempo Real
 
-Projeto em Python para a Avaliacao Parcial 2 de Sistemas Operacionais de Tempo Real.
+Projeto em Python de Sistemas Operacionais em Tempo Real.
 
 O sistema simula uma central hospitalar em tempo real, onde processos representam tarefas criticas como Alarme de Emergencia, Ventilador Mecanico, Monitor Cardiaco, Controle de Medicamentos, Tomografia e Prontuario Eletronico. O simulador implementa gerencia de processos, escalonamento, threads reais, concorrencia, exclusao mutua, semaforos, deadlock e memoria paginada.
 
